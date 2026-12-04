@@ -1,0 +1,58 @@
+{
+  "dataset_id": "synthetic-evaluation-fixture",
+  "dataset_revision": "evaluation-fixture-v1",
+  "source_kind": "synthetic_fixture",
+  "real_data_conclusion": "pending_validation",
+  "generator": "scripts/generate_evaluation_fixtures.py",
+  "units": {
+    "speed": "m/s",
+    "time": "s",
+    "distance": "m"
+  },
+  "description": "Seven independently generated fictional whole trips. Not real DriveDNA records.",
+  "expected": "A and B have two training trips and one holdout. A's headway personalization degrades; B improves. C has one trip and no lead channels and is excluded.",
+  "trips": [
+    {
+      "driver_id": "eval_driver_a",
+      "session_id": "trip_001",
+      "base_speed_mps": 10.0,
+      "headway_s": 1.6
+    },
+    {
+      "driver_id": "eval_driver_a",
+      "session_id": "trip_002",
+      "base_speed_mps": 10.4,
+      "headway_s": 1.8
+    },
+    {
+      "driver_id": "eval_driver_a",
+      "session_id": "trip_003",
+      "base_speed_mps": 10.2,
+      "headway_s": 2.4
+    },
+    {
+      "driver_id": "eval_driver_b",
+      "session_id": "trip_001",
+      "base_speed_mps": 13.0,
+      "headway_s": 3.0
+    },
+    {
+      "driver_id": "eval_driver_b",
+      "session_id": "trip_002",
+      "base_speed_mps": 13.4,
+      "headway_s": 3.2
+    },
+    {
+      "driver_id": "eval_driver_b",
+      "session_id": "trip_003",
+      "base_speed_mps": 13.2,
+      "headway_s": 3.1
+    },
+    {
+      "driver_id": "eval_driver_c",
+      "session_id": "trip_001",
+      "base_speed_mps": 8.0,
+      "headway_s": null
+    }
+  ]
+}

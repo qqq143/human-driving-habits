@@ -1,0 +1,59 @@
+{
+  "source_kind": "synthetic_fixture",
+  "dataset_id": "synthetic-drivedna-fixture",
+  "dataset_revision": "fixture-v1",
+  "description": "Deterministically generated fictional records for software verification only; not real DriveDNA records.",
+  "provenance": "Created locally by scripts/generate_fixtures.py; no real records downloaded or copied.",
+  "license": "CC0-1.0 (synthetic fixture data only)",
+  "units": {
+    "speed_unit": "m/s",
+    "time_unit": "s",
+    "distance_unit": "m"
+  },
+  "files": [
+    {
+      "path": "Dataset/SYNTHETIC_CAR/fixture_driver_a/fixture_drive_001/fixture_drive_001.csv",
+      "driver_id": "fixture_driver_a",
+      "session_id": "fixture_drive_001",
+      "vehicle_id": "SYNTHETIC_CAR",
+      "csv_schema": "drivedna_v1",
+      "rows": 120,
+      "source_kind": "synthetic_fixture",
+      "headway_when_valid_s": 1.8
+    },
+    {
+      "path": "Dataset/SYNTHETIC_CAR/fixture_driver_a/fixture_drive_002/fixture_drive_002.csv",
+      "driver_id": "fixture_driver_a",
+      "session_id": "fixture_drive_002",
+      "vehicle_id": "SYNTHETIC_CAR",
+      "csv_schema": "drivedna_v1",
+      "rows": 120,
+      "source_kind": "synthetic_fixture",
+      "headway_when_valid_s": 2.0
+    },
+    {
+      "path": "Dataset/SYNTHETIC_CAR/fixture_driver_b/fixture_drive_001/fixture_drive_001.csv",
+      "driver_id": "fixture_driver_b",
+      "session_id": "fixture_drive_001",
+      "vehicle_id": "SYNTHETIC_CAR",
+      "csv_schema": "drivedna_v1",
+      "rows": 120,
+      "source_kind": "synthetic_fixture",
+      "headway_when_valid_s": 2.5
+    }
+  ],
+  "additional_fixtures": [
+    {
+      "path": "legacy/synthetic_legacy.csv",
+      "driver_id": "fixture_legacy_driver",
+      "session_id": "fixture_legacy_trip",
+      "vehicle_id": "SYNTHETIC_CAR",
+      "csv_schema": "legacy_gnss_removed",
+      "rows": 40,
+      "source_kind": "synthetic_fixture",
+      "expected": "Raw speed can be displayed, but no samples qualify as confirmed human driving."
+    }
+  ],
+  "video_available": false,
+  "real_data_acceptance": "pending"
+}

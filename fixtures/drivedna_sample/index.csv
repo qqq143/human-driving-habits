@@ -1,0 +1,4 @@
+group,car_model,driver,drive,n_video_segments,video_s,csv_rows,csv_cols,csv_s,csv_hz,csv_schema,mp4_MB,csv_MB
+synthetic_software_fixture,SYNTHETIC_CAR,fixture_driver_a,fixture_drive_001,0,,120,10,13.9,10,drivedna_v1,0,
+synthetic_software_fixture,SYNTHETIC_CAR,fixture_driver_a,fixture_drive_002,0,,120,10,13.9,10,drivedna_v1,0,
+synthetic_software_fixture,SYNTHETIC_CAR,fixture_driver_b,fixture_drive_001,0,,120,10,13.9,10,drivedna_v1,0,

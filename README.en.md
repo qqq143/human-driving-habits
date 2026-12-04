@@ -33,25 +33,23 @@ The offline pipeline builds traceable, versioned profiles from records with iden
 
 ## Reproducible examples and recorded results
 
-The figures retain the Chinese labels from the archive. English captions and the numerical results are provided below.
-
 ### 1. Driving signals from held-out trips
 
 The first figure uses two synthetic held-out trips shipped in the repository. Each trip has 169 eligible samples from human-marked intervals, 163 of which meet the following-headway criteria. The plots preserve the original time axis and break at missing or invalid data. Headway is computed only when the lead vehicle is valid, the distance is positive, and ego speed exceeds the configured threshold. [Fixture index](fixtures/evaluation_sample/index.csv) · [Signal and missing-data rules](docs/offline.md)
 
-![Speed and following time headway over time for two synthetic held-out trips. Gaps indicate intervals without valid observations.](docs/figures/synthetic-holdout-signals.png)
+![Speed and following time headway over time for two synthetic held-out trips. Gaps indicate intervals without valid observations.](docs/figures/synthetic-holdout-signals-en.png)
 
 ### 2. Individual and pooled profiles on unseen trips
 
 Synthetic drivers A and B each contribute two modeling trips and one held-out trip. The comparison uses the absolute error of the median following time headway. For A, the individual profile has about 0.70 s of error and the pooled profile is close to 0 s. For B, the individual profile is close to 0 s and the pooled profile has about 0.70 s of error. The example demonstrates that the evaluation can report both improvement and degradation. Benefits for real driving remain unverified. [Evaluation protocol](docs/evaluation.md) · [Fixture design and coverage](docs/data_inventory.md)
 
-![The individual profile has a larger headway error for synthetic driver A and a smaller error for synthetic driver B.](docs/figures/synthetic-headway-error.png)
+![The individual profile has a larger headway error for synthetic driver A and a smaller error for synthetic driver B.](docs/figures/synthetic-headway-error-en.png)
 
 ### 3. R20 historical dynamics replay
 
 The R20 Model 3 experiment report summarizes a replay of the frozen R18 baseline on two development trips. The model completed 263 of 280 planned rollout windows. Peak speed error in completed windows exceeded the 0.70 m/s threshold in all four groups. Both 3 s groups had completion rates below 95%. [R20 archive status](docs/status.md) · [Requirements for historical replication](docs/carla_setup.md)
 
-![Across two development trips and two horizons, the peak speed errors of the R18 baseline exceed the 0.70 m/s threshold.](docs/figures/r20-historical-rollout-peaks.png)
+![Across two development trips and two horizons, the peak speed errors of the R18 baseline exceed the 0.70 m/s threshold.](docs/figures/r20-historical-rollout-peaks-en.png)
 
 | Development trip | Horizon | Completed / planned windows | Completion rate | Completed-window RMSE (m/s) | Completed-window peak error (m/s) |
 | --- | ---: | ---: | ---: | ---: | ---: |

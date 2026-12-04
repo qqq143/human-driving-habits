@@ -1,6 +1,6 @@
 # Human Driving Habits and Human-Like Driving
 
-[简体中文](README.md) · **English**
+[简体中文](README.zh-CN.md) · **English**
 
 This research project studies how drivers develop individual habits across an entire trip and whether those habits can inform simulated driving. It covers pulling away, car following, braking, stopping, restarting, and lane keeping. The repository archives the R20 offline analysis, driver profiles, cross-trip evaluation, and experiments with CARLA and model predictive control (MPC).
 

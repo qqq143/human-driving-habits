@@ -1,101 +1,126 @@
-# 人类习惯学习与类人驾驶
+# Human Driving Habits and Human-Like Driving
 
-**简体中文** · [English](README.en.md)
+[简体中文](README.zh-CN.md) · **English**
 
-这是一个研究**驾驶员如何在完整行程中形成个人习惯，以及这些习惯能否用于仿真驾驶**的项目。研究范围从车辆起步到最终停稳，包含行驶中的跟车、制动、停车、再起步和道路保持。仓库归档了 R20 的离线分析、驾驶画像、跨行程评估，以及 CARLA 与模型预测控制（MPC）的实验代码。
+This research project studies how drivers develop individual habits across an entire trip and whether those habits can inform simulated driving. It covers pulling away, car following, braking, stopping, restarting, and lane keeping. The repository archives the R20 offline analysis, driver profiles, cross-trip evaluation, and experiments with CARLA and model predictive control (MPC).
 
-**首次使用**　从下载、运行到结果核对，见 [完整使用指南](docs/usage.md)。
+**Start here** with the [English setup and verification steps](#setup-and-verification) below. The [full step-by-step guide](docs/usage.md) is available in Chinese.
 
-## 项目详情
+## Project overview
 
-同一位驾驶员在不同路况下会选择不同的跟车距离、加减速节奏和停车方式。一趟行程里的这些选择也会相互影响。例如，前车减速时留出的距离会影响下一次制动的时机，停车后的再起步则要结合前车状态判断。项目把一整趟行程作为观察单位，研究这些行为如何随路况变化、如何衔接，以及哪些个人差异能在其他行程中重复观察到。
+Drivers adjust their following distance, acceleration, braking rhythm, and stopping behavior to traffic conditions. Choices also carry over from one phase of a trip to the next. The space a driver leaves behind a lead vehicle can affect when they need to brake, and moving off again depends in part on what the lead vehicle does. This project uses the whole trip as the unit of analysis to study how these behaviors connect and which individual differences recur on independent trips.
 
-项目以有明确来源的人工驾驶记录建立**可追溯、可更新的驾驶画像**。画像保留行为统计量、来源行程、有效样本量和缺失信号。新增行程可以生成新版本，旧版本保留用于比较。车型或场景不同的资料需要标注并控制比较条件。前车状态、道路标注或其他必要信号缺失时，相应指标只报告已有证据。
+The offline pipeline builds traceable, versioned profiles from records with identified human-controlled driving intervals. Each profile records its source trips, behavior statistics, sample counts, and missing signals. New trips can produce a new profile version for comparison with earlier ones. Vehicle type and scenario are recorded so evaluations can use comparable conditions.
 
-## 项目内容
+## What is in the repository
 
-| 模块 | 当前源码提供的内容 |
+| Component | What the archived code provides |
 | --- | --- |
-| 数据导入与质量检查 | 从 CSV 或本地行程索引读取数据，核对来源、车辆、行程身份和信号单位。标记时间缺口、无效数据及人工控制区间，保留排除原因。 |
-| 驾驶行为分析 | 从连续的有效人工驾驶片段提取速度、加减速度、加速度变化率及跟车时距等指标。输出逐行特征、行程质量报告和统计结果。 |
-| 个人画像与版本管理 | 聚合同一驾驶员的建模行程，生成带样本量和来源的画像。支持导出 JSON，也可通过本地 SQLite 保存、查看和切换历史版本。 |
-| 跨行程对照评估 | 按原始行程划分建模和留出数据，比较个人画像与统一画像对留出行程统计的描述误差。记录各指标的改善、退化或证据不足。 |
-| 车辆动力学与仿真实验 | 保留低速起步接合、制动停车过渡、车辆动力学评分、历史 MPC 回放及 CARLA 运行入口。实验复现依赖匹配的仿真环境、模型和历史归档。 |
-| 可运行演示 | 提供合成驾驶记录、命令行演示、Streamlit 界面和自动化测试。可在本地复现数据导入、画像生成、版本查看及整趟留出评估。 |
+| Data import and quality checks | Imports CSVs or a local trip index. Records data provenance, vehicle and trip identifiers, signal units, time gaps, invalid samples, and eligible human-controlled intervals. |
+| Driving behavior analysis | Extracts speed, acceleration, deceleration, jerk, and following time headway wherever the required signals are available. Exports row-level features, quality reports, and summary statistics. |
+| Driver profiles and version history | Aggregates modeling trips for the same driver. Supports JSON export and storage, inspection, and selection of profile versions in a local SQLite database. |
+| Cross-trip evaluation | Holds out whole original trips and compares individual and pooled profiles with the held-out statistics. Reports improvement, degradation, or insufficient evidence for each metric. |
+| Vehicle dynamics and simulation experiments | Includes low-speed engagement, braking-to-stop transitions, dynamics scoring, historical MPC replay, and CARLA entry points. Replication requires the matching simulator, models, and archives. |
+| Runnable demonstrations | Provides synthetic trip fixtures, command-line examples, a local Streamlit interface, and automated tests. |
 
-[离线分析与画像](docs/offline.md) · [整趟行程评估协议](docs/evaluation.md) · [CARLA 实验环境](docs/carla_setup.md)
+[Offline analysis and profiles](docs/offline.md) · [Whole-trip evaluation protocol](docs/evaluation.md) · [CARLA setup](docs/carla_setup.md)
 
-## 项目目标
+## Research goals
 
-1. **学习整趟驾驶的行为及衔接。** 起步关注车辆响应和加速节奏，跟车关注时距和相对速度，制动与停车关注减速过程及停稳时机，道路保持关注可观测的横向跟踪和车道内位置。整趟评估还关注这些行为在前车减速、停车和再起步等场景下是否协调。各项指标以可用观测为前提。
-2. **验证驾驶画像能否跨行程复用。** 仅用建模行程生成画像，冻结后在未参与建模的完整行程上比较个人画像与统一画像。在同一来源、车型和可比路况下，分别报告各行为的误差与样本覆盖，检验个人差异能否在独立行程中重复观察到。
-3. **验证画像能否改善仿真驾驶。** 在同车型配置、同路线、同初态及同控制约束下，设计三组对照：统一驾驶策略、使用目标驾驶员画像的策略、使用其他驾驶员画像的策略。预期比较风格接近度、整趟任务完成、跟踪误差、停车误差和碰撞，报告每趟行程及各阶段的结果。该对照属于闭环研究目标。
+1. **Learn driving behavior across a whole trip.** Study response and acceleration when pulling away, time headway and relative speed while following, deceleration and stopping time while braking, and observed lateral tracking and lane position. Evaluate how these behaviors connect during transitions such as slowing behind another vehicle, stopping, and moving off again.
+2. **Test whether personal profiles carry over to new trips.** Use modeling trips to build each profile, freeze the profile, and evaluate it on complete trips held out from modeling. Compare individual and pooled profiles under comparable vehicle and scenario conditions, and report errors and sample coverage for each behavior.
+3. **Test whether personalization improves simulated driving.** The planned closed-loop comparison holds vehicle configuration, route, starting conditions, and control constraints fixed. It compares a common policy, a policy using the target driver's profile, and a policy using another driver's profile. Planned outcomes include style similarity, trip completion, tracking error, stopping error, and collisions, reported by trip and by phase.
 
-## 可复现样例与实验结果
+## Reproducible examples and recorded results
 
-### 1. 从一趟驾驶记录提取行为信号
+The figures retain the Chinese labels from the archive. English captions and the numerical results are provided below.
 
-下图使用仓库附带的两趟**合成留出行程**，展示速度和跟车时距怎样随原始时间轴变化。每趟有 169 个有效人工标记采样，其中 163 个满足跟车时距计算条件。曲线保留时间缺口和无效采样造成的断点。跟车时距只在前车有效、距离为正且车速高于配置门槛时计算。 [样例索引](fixtures/evaluation_sample/index.csv) · [信号处理与缺失规则](docs/offline.md)
+### 1. Driving signals from held-out trips
 
-![两位合成驾驶员的留出行程。上图为车速，下图为跟车时距，曲线保留有缺失的区间。](docs/figures/synthetic-holdout-signals.png)
+The first figure uses two synthetic held-out trips shipped in the repository. Each trip has 169 eligible samples from human-marked intervals, 163 of which meet the following-headway criteria. The plots preserve the original time axis and break at missing or invalid data. Headway is computed only when the lead vehicle is valid, the distance is positive, and ego speed exceeds the configured threshold. [Fixture index](fixtures/evaluation_sample/index.csv) · [Signal and missing-data rules](docs/offline.md)
 
-### 2. 用未参与建模的行程对照个人画像与统一画像
+![Speed and following time headway over time for two synthetic held-out trips. Gaps indicate intervals without valid observations.](docs/figures/synthetic-holdout-signals.png)
 
-A、B 各用前两趟建模，第三趟留出。图中比较两类画像与留出行程的**跟车时距中位数绝对误差**。A 的个人画像误差约 0.70 秒，统一画像接近 0 秒。B 的方向相反，个人画像接近 0 秒，统一画像约 0.70 秒。合成样例验证了评估流程能分别报告改善和退化，真人驾驶的个性化收益仍待验证。运行下方安装章节中的 `drivedna_offline.evaluation.cli --demo` 可生成对应报告。 [整趟评估协议](docs/evaluation.md) · [样例设定与覆盖](docs/data_inventory.md)
+### 2. Individual and pooled profiles on unseen trips
 
-![合成样例 A 的个人画像误差高于统一画像，样例 B 的个人画像误差低于统一画像。](docs/figures/synthetic-headway-error.png)
+Synthetic drivers A and B each contribute two modeling trips and one held-out trip. The comparison uses the absolute error of the median following time headway. For A, the individual profile has about 0.70 s of error and the pooled profile is close to 0 s. For B, the individual profile is close to 0 s and the pooled profile has about 0.70 s of error. The example demonstrates that the evaluation can report both improvement and degradation. Benefits for real driving remain unverified. [Evaluation protocol](docs/evaluation.md) · [Fixture design and coverage](docs/data_inventory.md)
 
-### 3. R20 历史开发中，哪些门槛没通过
+![The individual profile has a larger headway error for synthetic driver A and a smaller error for synthetic driver B.](docs/figures/synthetic-headway-error.png)
 
-图表取自第二十轮 Model 3 实验报告的汇总，展示 **R18 冻结基线**在两趟开发行程上的历史回放结果。280 个计划窗口完成 263 个，四组完成窗口的速度峰值误差均超过 0.70 m/s 门槛。两组 3 秒窗口的支持率也都低于 95%。因此，只看已完成的窗口会遗漏越出模型适用范围的情况。 [R20 归档状态](docs/status.md) · [历史复现所需资源](docs/carla_setup.md)
+### 3. R20 historical dynamics replay
 
-![R18 基线在两趟开发行程、两个时域的速度峰值误差均超过 0.70 米每秒门槛。](docs/figures/r20-historical-rollout-peaks.png)
+The R20 Model 3 experiment report summarizes a replay of the frozen R18 baseline on two development trips. The model completed 263 of 280 planned rollout windows. Peak speed error in completed windows exceeded the 0.70 m/s threshold in all four groups. Both 3 s groups had completion rates below 95%. [R20 archive status](docs/status.md) · [Requirements for historical replication](docs/carla_setup.md)
 
-| 开发行程 | 预测时域 | 完成 / 计划窗口 | 支持率 | 完成窗 RMSE (m/s) | 完成窗峰值误差 (m/s) |
+![Across two development trips and two horizons, the peak speed errors of the R18 baseline exceed the 0.70 m/s threshold.](docs/figures/r20-historical-rollout-peaks.png)
+
+| Development trip | Horizon | Completed / planned windows | Completion rate | Completed-window RMSE (m/s) | Completed-window peak error (m/s) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 01 | 1 s | 66 / 69 | 95.65% | 0.21079 | 1.66819 |
 | 01 | 3 s | 57 / 65 | 87.69% | 0.37360 | 2.52734 |
 | 02 | 1 s | 74 / 75 | 98.67% | 0.20503 | 1.70554 |
 | 02 | 3 s | 66 / 71 | 92.96% | 0.30001 | 2.63068 |
 
-在 R20 的整趟留一评估里，起步接合只有 **1/40** 折同时降低目标帧速度误差并提高平衡检出率，制动停车过渡只有 **1/36** 折满足同一条件。没有新候选通过冻结门槛，新的独立 MPC 验收、CARLA 闭环以及实车表现仍无本轮验证结果。以上历史数据是归档汇总，完整复现需要另行取得原始归档。 [实验状态与复现边界](docs/status.md)
+In the R20 leave-one-trip-out analysis, the launch-engagement candidate both reduced target-frame speed error and increased balanced detection rate in **1 of 40** comparable folds. The braking-to-stop candidate met both conditions in **1 of 36** folds. Full replication requires the original experiment archives.
 
-## 归档状态
+## Archive status
 
-项目开发暂停。本仓库为 **R20 源码归档**，项目版本为 `0.6.0`。R20 的 Model 3 动力学开发使用 40 趟训练行程和 2 趟开发行程。起步接合与制动过渡均未达到选模条件，冻结候选为 0。历史 MPC 完成了 40 次旧起点决策回放。新独立 MPC 验收与 CARLA 闭环均未执行，实际接管 0 周期。本仓库可用于离线复现与仿真研究，闭环驾驶表现仍待验证。 [R20 状态和结果边界](docs/status.md)
+Development is paused. This repository is the **R20 source archive, version 0.6.0**. Model 3 dynamics development used 40 training trips and two development trips. No new candidate passed the criteria for freezing. Historical MPC replay covered 40 decisions at previously recorded starting points. Independent MPC acceptance testing and CARLA closed-loop trials were not run in R20. MPC took control for zero cycles. On-road performance remains unverified. [Detailed status](docs/status.md)
 
-## 离线安装、样例与测试
+## Setup and verification
 
-`pyproject.toml` 声明主流程支持 Python 3.11+。R20 锁文件和本包的实际验证使用 Windows x64、CPython 3.13.15。以下 PowerShell 命令从解压后的仓库根目录执行。
+Use **Code → Download ZIP** on the GitHub repository page and extract the archive. Open PowerShell in the directory containing `app.py` and `requirements-lock.txt`. The project metadata declares Python 3.11 or later. The R20 lockfile was validated on Windows x64 with **CPython 3.13.15**.
 
 ```powershell
-python -m venv .venv
+py -3.13 -m venv .venv
 $py = '.\.venv\Scripts\python.exe'
 & $py -m pip install -r requirements-lock.txt -e .
+& $py -m pip check
+```
+
+Run both examples with the included synthetic fixtures.
+
+```powershell
 & $py -m drivedna_offline.cli --demo --output outputs/demo
 & $py -m drivedna_offline.evaluation.cli --demo --output outputs/evaluation
-& $py -m pytest -q tests/test_round18.py tests/test_round19.py tests/test_round20.py
-& $py -m pytest -q
-& $py scripts/smoke_streamlit.py
+```
+
+- The first command reports **three trips and two drivers**. Each trip has 108 eligible samples out of 120 rows. Check `outputs/demo/profiles.json`, `quality_report.json`, `source_manifest.json`, and the feature CSVs.
+- The evaluation reports **two held-out trips**. Open `report.md` and `split_manifest.json` in the experiment directory printed by the command. For drivers A and B, confirm that `trip_003` was held out and that the headway errors match the example above.
+
+To open the local UI, run the following command and visit [localhost:8501](http://127.0.0.1:8501). The archived interface uses Chinese labels.
+
+```powershell
 & $py -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-浏览器打开 [本地界面](http://127.0.0.1:8501)，在“实验报告 → 演示与测试”选择合成样例。部分历史验证需要另配原始归档。运行数据写入仓库内的 `outputs/`、`reports/` 和 `data/runtime/`。 [CSV 与 SQLite 使用说明](docs/offline.md) · [整趟留出评估](docs/evaluation.md)
+1. Open **Experiment Reports (实验报告) → Demos and Tests (演示与测试) → Synthetic Data Demo (合成数据演示)**. Select `fixture_driver_a` to view data quality, curves, and the driver profile.
+2. Use **Save Current Driver Profile (保存当前驾驶员画像)**, then open **Driver Profiles (驾驶画像) → Saved Profiles (已保存画像)** to verify the saved version. With the same SQLite path, the version is still available after a restart.
+3. For browser-based evaluation, open **Experiment Reports (实验报告) → Simulation and Validation (仿真与验证) → Cross-Trip Profile Evaluation (跨行程画像验证)**. Select the synthetic evaluation fixture and click **Freeze Split and Evaluate (冻结划分并评估)**.
 
-## 数据来源与实验资源
+The following commands run the round-specific tests, the full test suite, and the local Streamlit smoke check. Run these from the repository root in a separate PowerShell session with `$py` set as above.
 
-仓库中的 CSV 均为合成测试夹具，用来验证采样、分段、画像和报告。真实数据使用须遵守来源条款。持有合法副本时，将索引和相对目录结构保存在 `data/raw/drivedna_sample/`。 [DriveDNA Sample 数据集说明](https://huggingface.co/datasets/HenryYHW/DriveDNA-Sample) · [基础夹具](fixtures/drivedna_sample/README.md) · [评估夹具](fixtures/evaluation_sample/README.md)
+```powershell
+& $py -m pytest -q tests/test_round18.py tests/test_round19.py tests/test_round20.py
+& $py -m pytest -q
+& $py scripts/smoke_streamlit.py
+```
 
-CARLA 服务端、原始采集、R18 模型、R19 归档和更早的训练收据为外置资源。仿真、历史求解与 Python 3.8.10 数值核验各有独立入口。 [CARLA 0.9.15 和外置归档说明](docs/carla_setup.md)
+Some historical checks require external archives. Local outputs are written under `outputs/`, `reports/`, and `data/runtime/`. [Full usage guide](docs/usage.md) · [CSV import and SQLite documentation](docs/offline.md)
 
-## 使用条件
+## Data and external resources
 
-项目原创代码版权为 © 2026 wen，采用 [PolyForm Noncommercial 1.0.0](LICENSE)。你可以依照许可复现、使用、修改及分发代码。分发时请按许可传递 [版权声明](NOTICE) 和许可条款。超出公开许可范围的商业用途，请联系 wen 另行取得书面授权。 [商用授权咨询](https://github.com/qqq143/human-driving-habits/issues/new)
+The CSVs in the repository are synthetic fixtures for checking sampling, segmentation, profiling, and reporting. For your own data, use the CSV upload or local index in **Driver Profiles (驾驶画像) → Import Driving Records (导入驾驶记录)**. Check the driver and trip identifiers, units, and control-mode flags before analysis. For an authorized copy of DriveDNA Sample, place the index and matching folder structure under `data/raw/drivedna_sample/`. [DriveDNA Sample dataset card](https://huggingface.co/datasets/HenryYHW/DriveDNA-Sample) · [Base fixtures](fixtures/drivedna_sample/README.md) · [Evaluation fixtures](fixtures/evaluation_sample/README.md)
 
-合成驾驶样例中的既有 CC0-1.0 声明仅适用于明确标明的数据。外部数据、模型、CARLA 和 Python 依赖分别遵循各自的条款。 [第三方与数据声明](THIRD_PARTY_NOTICES.md)
+The CARLA server, original recordings, frozen R18 model, R19 archives, and earlier training receipts are external resources. Simulation, historical replay, and Python 3.8.10 numerical verification have separate entry points. [CARLA 0.9.15 and archive requirements](docs/carla_setup.md)
 
-## 引用
+## Terms of use
 
-在论文、报告或其他研究成果中使用本项目时，请引用以下条目。 [引用文件](CITATION.cff)
+Copyright © 2026 wen. The project's original code is licensed under [PolyForm Noncommercial 1.0.0](LICENSE). You may reproduce, use, modify, and distribute the code under its terms. When distributing it, pass on the license terms and [copyright notice](NOTICE) as required. Contact wen for separate written permission for commercial uses outside the scope of the public license. [Commercial licensing inquiries](https://github.com/qqq143/human-driving-habits/issues/new)
 
-> wen. 《人类习惯学习与类人驾驶》［软件］。R20，v0.6.0。https://github.com/qqq143/human-driving-habits
+The existing CC0-1.0 notice applies to the synthetic fixture data explicitly identified by that notice. External datasets, models, CARLA, and Python dependencies are governed by their respective terms. [Third-party and data notices](THIRD_PARTY_NOTICES.md)
+
+## Citation
+
+Please cite the work when using it in a paper, report, or other research output. [Citation metadata](CITATION.cff)
+
+> wen. (2026). *Human Driving Habits and Human-Like Driving* (R20, version 0.6.0) [Computer software]. GitHub. https://github.com/qqq143/human-driving-habits

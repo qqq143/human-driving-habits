@@ -1,0 +1,656 @@
+{
+  "protocol": "low-speed-identification-v1",
+  "activation": "none",
+  "base_config": "configs/simulation_baseline.json",
+  "guard": {
+    "max_speed_mps": 8.0,
+    "max_lateral_m": 1.0,
+    "route_buffer_m": 8.0,
+    "wall_timeout_seconds": 180.0
+  },
+  "creep_throttle": 0.24,
+  "gentle_brake": 0.1,
+  "model": {
+    "dt": 0.05,
+    "delay_steps": 2,
+    "minimum_samples": 40,
+    "minimum_runs": 2,
+    "max_validation_rmse_mps": 0.15,
+    "max_validation_peak_mps": 0.5,
+    "regularization": 0.01,
+    "hysteresis_mps": 0.03
+  },
+  "rollout": {
+    "horizons_seconds": [
+      1.0,
+      3.0
+    ],
+    "stride_seconds": 0.5,
+    "minimum_windows_per_run": 20,
+    "max_rmse_mps": 0.3,
+    "max_peak_mps": 0.7,
+    "minimum_supported_fraction": 0.95
+  },
+  "stop_evaluation": {
+    "near_zero_mps": 0.05,
+    "consecutive_frames": 3,
+    "max_abs_timing_frames": 2,
+    "lookback_frames": 6,
+    "lookahead_frames": 8,
+    "fast_entry_mps": 0.5,
+    "min_control_runs": 2,
+    "max_false_stops": 0,
+    "control_max_entry_mps": 3.5,
+    "control_tail_frames": 3,
+    "minimum_event_runs": 2
+  },
+  "round14_policy": {
+    "launch_neighbors": 5,
+    "onset_neighbors": 3,
+    "pedal_exposure_s": 6.0,
+    "moving_history_frames": [
+      2,
+      4,
+      6
+    ],
+    "brake_neighbors": 5,
+    "historical_features": [
+      "v",
+      "a",
+      "brake",
+      "delta_brake",
+      "delta_throttle",
+      "brake_age_s",
+      "dv_2",
+      "dv_4",
+      "dv_6",
+      "prior_throttle_mean",
+      "gear",
+      "past_gear_change"
+    ],
+    "movement_threshold_mps": 0.05,
+    "fast_approach_delta_mps": 0.5,
+    "approach_entry_mps": [
+      0.5,
+      3.5
+    ],
+    "continue_frames": 6,
+    "approach_admission": "Strictly higher balanced accuracy in more than half of eligible whole-run folds, pooled lower approach RMSE, no more false fast calls and no extra predicted near-zero on continuing cases. Otherwise diagnostic only.",
+    "release_admission": "Only train-supported extrema for moving/release acceleration and previous_brake-minus-brake. Require more complete valid controls on opened development with no additional false stops.",
+    "launch_admission": "Train whole-run held-out and opened development: improve on-time restarts with no extra false launches on measured stationary brake-release controls.",
+    "release_control_minimum_frames": 3,
+    "minimum_release_control_runs": 2,
+    "meaningful_divergence_mps": 0.02,
+    "meaningful_divergence_mps2": 0.5
+  },
+  "round15_policy": {
+    "full_brake": 1.0,
+    "motion_threshold_mps": 0.05,
+    "minimum_training_runs": 2,
+    "selection": {
+      "full_release": "more complete matched stationary full-release controls with no new false motion on old development, stable response across training runs",
+      "handoff": "recover old paired stopping regressions, preserve timely restart count, improve stop count on old development; report other degradations",
+      "combined": "both individual criteria on development plus no loss of either specialty when combined"
+    },
+    "training": "Only inherited complete historical train roles; R14 validation 07-10 for development, six entirely new validation runs for confirmation."
+  },
+  "velocity_signal": "speed_norm",
+  "creep_pulse_period_s": 0.6,
+  "creep_pulse_on_s": 0.2,
+  "round": 16,
+  "parent_freeze": "reports/round15/freeze_20261125T132235.143982+0000_d6415f6c",
+  "parent_sha256": "8d8105cd46408a2d8fc68e1bad30a41e17b2521151aa55048a10b6273afcfcae",
+  "opened_evaluation": "reports/round15/confirm_20261125T132315.837870+0000_53b59441",
+  "opened_sha256": "d5a53240225512d919cce5de1401882ee2cc463ba2cea612ff56b744348a2ab1",
+  "policy16": {
+    "coast": {
+      "near_zero_mps": 0.05,
+      "neighbors": 5,
+      "radius_training_quantile": 0.95,
+      "inputs": [
+        "speed_norm_mps",
+        "prior_speed_norm_acceleration_mps2"
+      ],
+      "scope": "gear 1, zero current and previous pedals, no original support rejection, creep only. Weighted average of observed next magnitudes, including true movement labels."
+    },
+    "braking": "Compare state-frame forward API acceleration against norm finite difference in the same five-input nearest-neighbour study. Require higher balanced accuracy in a majority of paired dual-class whole-run folds, lower rapid-drop RMSE, no more false rapid/stop calls, no worse continuing RMSE. Future API acceleration unavailable in rollout.",
+    "waiting": "Compare whole-run LOO reference engagement ages with a least-squares inverse-throttle by prior-exposure interaction. Original waiting and engagement speeds unchanged. Admit only if age MAE decreases, absolute first-motion speed RMSE decreases and extra early events outside timing tolerance do not increase.",
+    "selection": "Coast requires lower held-run coast RMSE, fewer negative predictions, no more false forward-motion threshold crossings, and fewer recursive negative failures on opened development with more completions and no reduction in complete true creeping controls or on-time/complete restarts or stops. Release requires per-gear matched training samples, more complete eligible full releases on development with no extra false launch. Waiting also requires better development onset-step RMSE and no loss in event timing or completion. A combination must retain all admitted components benefits. If a hypothesis fails, keep baseline for that component.",
+    "full_release": "Expand only the previous per-gear acceleration bounds from matched training rows; preserve fitted first-frame speed and speed domain. No new release domain admitted for moving coasts.",
+    "probe": "One excluded engineering run with no fitted parameters or scoring role. Verify repeated ticks, actor creation, cleanup and restoration."
+  },
+  "timing_profiles": {
+    "training_release": [
+      [
+        "hold",
+        2
+      ],
+      [
+        "coast",
+        0.45
+      ],
+      [
+        "creep",
+        3.2
+      ],
+      [
+        "coast",
+        0.7
+      ],
+      [
+        "launch",
+        2.5
+      ],
+      [
+        "brake",
+        1.4
+      ],
+      [
+        "hold",
+        1.3
+      ],
+      [
+        "coast",
+        0.55
+      ],
+      [
+        "launch",
+        1.55
+      ],
+      [
+        "gentle_brake",
+        1.8
+      ],
+      [
+        "hold",
+        1.85
+      ],
+      [
+        "coast",
+        1.05
+      ],
+      [
+        "launch",
+        1.4
+      ],
+      [
+        "brake",
+        1.9
+      ],
+      [
+        "hold",
+        2.15
+      ],
+      [
+        "coast",
+        0.65
+      ],
+      [
+        "launch",
+        1.5
+      ],
+      [
+        "gentle_brake",
+        1.9
+      ],
+      [
+        "hold",
+        1.65
+      ],
+      [
+        "coast",
+        0.95
+      ],
+      [
+        "hold",
+        1.25
+      ],
+      [
+        "gentle_brake",
+        0.4
+      ],
+      [
+        "coast",
+        0.65
+      ]
+    ],
+    "confirmation_short": [
+      [
+        "hold",
+        2
+      ],
+      [
+        "coast",
+        0.45
+      ],
+      [
+        "creep",
+        4
+      ],
+      [
+        "coast",
+        0.95
+      ],
+      [
+        "launch",
+        2.5
+      ],
+      [
+        "brake",
+        1.5
+      ],
+      [
+        "coast",
+        0.6
+      ],
+      [
+        "launch",
+        2.5
+      ],
+      [
+        "gentle_brake",
+        2
+      ],
+      [
+        "coast",
+        0.7
+      ],
+      [
+        "launch",
+        2.2
+      ],
+      [
+        "brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.2
+      ],
+      [
+        "launch",
+        0.45
+      ],
+      [
+        "gentle_brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.25
+      ],
+      [
+        "launch",
+        0.75
+      ],
+      [
+        "gentle_brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.35
+      ],
+      [
+        "launch",
+        0.85
+      ],
+      [
+        "gentle_brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.35
+      ],
+      [
+        "gentle_brake",
+        2.3
+      ],
+      [
+        "hold",
+        2
+      ],
+      [
+        "coast",
+        0.45
+      ],
+      [
+        "launch",
+        2.35
+      ],
+      [
+        "brake",
+        2
+      ],
+      [
+        "hold",
+        2
+      ],
+      [
+        "gentle_brake",
+        0.35
+      ],
+      [
+        "coast",
+        0.45
+      ]
+    ],
+    "confirmation_long": [
+      [
+        "hold",
+        2
+      ],
+      [
+        "coast",
+        1.0
+      ],
+      [
+        "creep",
+        4
+      ],
+      [
+        "coast",
+        1.1
+      ],
+      [
+        "launch",
+        2.5
+      ],
+      [
+        "brake",
+        1.5
+      ],
+      [
+        "coast",
+        1.0
+      ],
+      [
+        "launch",
+        2.5
+      ],
+      [
+        "gentle_brake",
+        2
+      ],
+      [
+        "coast",
+        0.9
+      ],
+      [
+        "launch",
+        2.2
+      ],
+      [
+        "brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.45
+      ],
+      [
+        "launch",
+        0.45
+      ],
+      [
+        "gentle_brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.55
+      ],
+      [
+        "launch",
+        0.75
+      ],
+      [
+        "gentle_brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.65
+      ],
+      [
+        "launch",
+        0.85
+      ],
+      [
+        "gentle_brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.35
+      ],
+      [
+        "gentle_brake",
+        2.3
+      ],
+      [
+        "hold",
+        2
+      ],
+      [
+        "coast",
+        1.0
+      ],
+      [
+        "launch",
+        2.35
+      ],
+      [
+        "brake",
+        2
+      ],
+      [
+        "hold",
+        2
+      ],
+      [
+        "gentle_brake",
+        0.35
+      ],
+      [
+        "coast",
+        0.9
+      ]
+    ]
+  },
+  "schedule": [
+    [
+      "hold",
+      2
+    ],
+    [
+      "coast",
+      0.45
+    ],
+    [
+      "creep",
+      3.2
+    ],
+    [
+      "coast",
+      0.7
+    ],
+    [
+      "launch",
+      2.5
+    ],
+    [
+      "brake",
+      1.4
+    ],
+    [
+      "hold",
+      1.3
+    ],
+    [
+      "coast",
+      0.55
+    ],
+    [
+      "launch",
+      1.55
+    ],
+    [
+      "gentle_brake",
+      1.8
+    ],
+    [
+      "hold",
+      1.85
+    ],
+    [
+      "coast",
+      1.05
+    ],
+    [
+      "launch",
+      1.4
+    ],
+    [
+      "brake",
+      1.9
+    ],
+    [
+      "hold",
+      2.15
+    ],
+    [
+      "coast",
+      0.65
+    ],
+    [
+      "launch",
+      1.5
+    ],
+    [
+      "gentle_brake",
+      1.9
+    ],
+    [
+      "hold",
+      1.65
+    ],
+    [
+      "coast",
+      0.95
+    ],
+    [
+      "hold",
+      1.25
+    ],
+    [
+      "gentle_brake",
+      0.4
+    ],
+    [
+      "coast",
+      0.65
+    ]
+  ],
+  "plans": [
+    {
+      "id": "r16_train_01",
+      "role": "train",
+      "seed": 671,
+      "launch_throttle": 0.218,
+      "normal_brake": 0.119,
+      "timing_profile": "training_release"
+    },
+    {
+      "id": "r16_train_02",
+      "role": "train",
+      "seed": 672,
+      "launch_throttle": 0.236,
+      "normal_brake": 0.135,
+      "timing_profile": "training_release"
+    },
+    {
+      "id": "r16_train_03",
+      "role": "train",
+      "seed": 673,
+      "launch_throttle": 0.262,
+      "normal_brake": 0.159,
+      "timing_profile": "training_release"
+    },
+    {
+      "id": "r16_train_04",
+      "role": "train",
+      "seed": 674,
+      "launch_throttle": 0.288,
+      "normal_brake": 0.182,
+      "timing_profile": "training_release"
+    },
+    {
+      "id": "r16_validation_05",
+      "role": "validation",
+      "seed": 675,
+      "launch_throttle": 0.223,
+      "normal_brake": 0.125,
+      "timing_profile": "confirmation_short"
+    },
+    {
+      "id": "r16_validation_06",
+      "role": "validation",
+      "seed": 676,
+      "launch_throttle": 0.251,
+      "normal_brake": 0.149,
+      "timing_profile": "confirmation_short"
+    },
+    {
+      "id": "r16_validation_07",
+      "role": "validation",
+      "seed": 677,
+      "launch_throttle": 0.283,
+      "normal_brake": 0.175,
+      "timing_profile": "confirmation_short"
+    },
+    {
+      "id": "r16_validation_08",
+      "role": "validation",
+      "seed": 678,
+      "launch_throttle": 0.223,
+      "normal_brake": 0.125,
+      "timing_profile": "confirmation_long"
+    },
+    {
+      "id": "r16_validation_09",
+      "role": "validation",
+      "seed": 679,
+      "launch_throttle": 0.251,
+      "normal_brake": 0.149,
+      "timing_profile": "confirmation_long"
+    },
+    {
+      "id": "r16_validation_10",
+      "role": "validation",
+      "seed": 680,
+      "launch_throttle": 0.283,
+      "normal_brake": 0.175,
+      "timing_profile": "confirmation_long"
+    }
+  ],
+  "probe": {
+    "id": "r16_probe_rpc",
+    "seed": 670,
+    "schedule": [
+      [
+        "hold",
+        0.5
+      ],
+      [
+        "launch",
+        0.7
+      ],
+      [
+        "coast",
+        0.3
+      ]
+    ]
+  }
+}

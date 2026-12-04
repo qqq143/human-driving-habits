@@ -1,0 +1,18 @@
+{
+  "protocol": "round8-shared-forecast-v1",
+  "data_root": "data/raw/drivedna_sample",
+  "task": "configs/prediction_task.json",
+  "data_protocol": "configs/round5_protocol.json",
+  "previous_run": "outputs/prediction/20261110T092315.641994Z_9537b95d",
+  "processed_root": "data/processed/drivedna_sample/round8",
+  "model_root": "models/round8",
+  "report_root": "reports/round8",
+  "seed": 42,
+  "split": {"train_fraction": 0.6, "validation_fraction": 0.2, "test_fraction": 0.2, "rule": "preserve frozen roles; seeded SHA256 order within driver/vehicle, then driver; at least 2/1/1 for groups of >=4; smaller new groups train only"},
+  "weighting": "equal driver total weight; equal windows within driver; normalize weights to N",
+  "validation_selection": "sqrt(mean across drivers of mean squared sequence error)); ties smaller alpha",
+  "profiles": {"minimum_users": 2, "minimum_metric_samples": 30, "features": ["acceleration_mps2.p50", "deceleration_mps2.p50", "jerk_abs_mps3.p50"], "regular_acceleration_max_mps2": 3.0, "regular_deceleration_max_mps2": 3.0, "missing_policy": "exclude affected whole prediction trip from both arms; no imputation", "support": "same dataset and driver, other whole TRAIN trips only; validation/test use all TRAIN trips", "interactions": false, "wrong_profile": "cyclic next user in sorted dataset/driver order; never self"},
+  "max_window_array_bytes": 1500000000,
+  "normalization_format": "csv.gz with empty missing cells; window index parquet; tensors npz without pickle",
+  "conclusion": "partial Sample observational experiment; old drive_211 exploratory; new holdouts frozen before forecast labels, prior external exposure unknown"
+}

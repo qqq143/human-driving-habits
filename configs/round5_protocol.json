@@ -1,0 +1,35 @@
+{
+  "protocol_version": "round5-personalization-v1",
+  "data_root": "data/raw/drivedna_sample",
+  "dataset_id": "DriveDNA-Sample",
+  "dataset_revision": "drivedna_v1-local-files-upstream-commit-unknown",
+  "source_kind": "real",
+  "source_vehicle": "TESLA_MODEL_X",
+  "driver_id": "driver_078",
+  "expected_trips": 4,
+  "assignments": {"train": ["drive_204", "drive_206"], "validation": ["drive_210"], "test": ["drive_211"]},
+  "input_units": {"speed_unit": "m/s", "time_unit": "s", "distance_unit": "m", "aEgo": "m/s^2"},
+  "unit_basis": {
+    "dataset": "https://huggingface.co/datasets/HenryYHW/DriveDNA-Sample",
+    "decoder_lineage": "https://huggingface.co/datasets/HenryYHW/DriveDNA",
+    "openpilot_signal_units": "https://github.com/commaai/comma-steering-control",
+    "status": "Explicit SI declaration based on documented openpilot signal lineage; no per-download transformation manifest supplied; range/clock checks are not independent proof of units."
+  },
+  "quality": {"minimum_human_seconds": 60.0, "minimum_human_samples": 600, "gap_threshold_s": 0.5, "max_speed_mps": 90.0},
+  "mapping": {
+    "min_samples": 30, "min_training_trips": 2,
+    "regular_accel_max_mps2": 3.0, "regular_decel_max_mps2": 3.0,
+    "validation_relative_tolerance": 1.0,
+    "acceleration_bounds_mps2": [0.4, 2.0], "deceleration_bounds_mps2": [0.5, 2.5], "jerk_bounds_mps3": [0.5, 3.0],
+    "fallback_jerk_mps3": null,
+    "cornering_enabled": false,
+    "cornering_reason": "No verified turn events, road class, or matched curvature/speed context; retain baseline turn speed and lateral PID.",
+    "following_enabled": false,
+    "following_reason": "No following scenario in this experiment."
+  },
+  "baseline_config": "configs/simulation_baseline.json",
+  "baseline_reference_suite": "outputs/simulation/20261104T055650.712279Z_5a36a4cefe/suite.json",
+  "simulation": {"repeats": 3, "scenarios": ["straight", "stop", "curve"], "emergency_deceleration_mps2": 6.0, "emergency_margin_m": 0.5},
+  "evaluation": {"derivative_definition": "backward finite differences within continuous valid segments, no smoothing", "simulation_comparison_dt_s": 0.1, "behavior_change_absolute_tolerance": 0.000001, "comparable_vehicle_required": true, "known_road_context_required": true},
+  "limits": ["One driver only", "Model X source versus Model 3 simulation", "No passenger satisfaction evidence", "Local file hashes pin content; upstream download commit unknown"]
+}

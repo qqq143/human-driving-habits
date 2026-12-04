@@ -1,0 +1,247 @@
+{
+  "schema": "round17-v1",
+  "previous_config": "configs/round16_identification.json",
+  "previous_config_sha256": "9bf4288ea8320c27ac17b108cebc927ab8f5c78bdd68bea17b799d2538dcd4c3",
+  "previous_freeze": "reports/round16/freeze_20261125T181914.391326+0000_0eb961d7",
+  "previous_freeze_sha256": "41990c3c681bb33c7918d1c2da330ce5fad520df7d7995bf5b9e5b340cf25260",
+  "opened_round16": "reports/round16/confirm_20261125T182010.502531+0000_8ec5ff65",
+  "opened_sha256": "23988f4cfc606e9f5bb43b4aa8eeedd1fc75f8860d3095773ffa1dcdd62128e0",
+  "human": {
+    "processed": "data/processed/drivedna_sample/pooled/20261114T065814.279382Z_4c4d11fc",
+    "report": "reports/pooled/20261114T065814.279382Z_4c4d11fc",
+    "target": "driver_078",
+    "mismatch": "driver_174",
+    "selection": "Most reserved not-previously-scored trips, then usable train trips. Mismatch independent alternative with most train trips; first prefer comparable vehicles if qualified.",
+    "dataset": "DriveDNA-Sample",
+    "source": "configs/round5_protocol.json",
+    "context_events": "configs/round10_context.json",
+    "launch": {
+      "stopped_mps": 0.2,
+      "minimum_standstill_s": 0.5,
+      "end_mps": 1.5,
+      "max_duration_s": 6,
+      "min_duration_s": 0.3,
+      "minimum_mps2": 0.1,
+      "maximum_mps2": 3.0
+    },
+    "decel_band": [
+      0,
+      5
+    ],
+    "minimum_events_each_trip": 3,
+    "minimum_train_trips": 2,
+    "minimum_held_trips": 2,
+    "primary_test_exposure": "reserved_not_scored_external_exposure_unknown",
+    "decision": "For each behavior, score trip median, report signed and absolute prediction minus observation. Equal weight per qualified trip, equal driver weight for unified. Require at least two primary independent eligible trips and smaller absolute error than both controls on every eligible primary trip. Report previously opened tests separately. No fallback impersonates a personal estimate."
+  },
+  "vehicles": {
+    "tesla": "vehicle.tesla.model3",
+    "lincoln": "vehicle.lincoln.mkz_2020",
+    "prius": "vehicle.toyota.prius"
+  },
+  "primary": "tesla",
+  "unseen": "prius",
+  "probe_seed": 1700,
+  "fit": {
+    "scope": "New instrumented whole runs only. Historical captures lack verified per-actor physics. R16 is the external primary comparator for Model 3 only.",
+    "A": "Five-state causal acceleration regression using historical base features. Robust bounded regression, training-only scaled design and per-configuration/per-trip equal weights.",
+    "B": "Same inputs/weights/rows/solver/support as A plus throttle times peak torque, first gear and final drive per mass and driven radius, and brake times the sum of wheel brake torques per radius and vehicle mass. Query static actor physics before motion.",
+    "diagnostic": "Tesla-only A isolates pooling effect on Tesla; original R16 vs A also changes structure. Third vehicle excluded entirely from fitting, normalization and development selection.",
+    "selection": "Per seen vehicle select B only if it completes at least as many paired development windows as A, improves pooled common-step RMSE, and has no additional failed state gates or worse on-time complete stops/restarts. Otherwise select A. Compare selected on Model 3 to R16 by same rule or retain R16. Lock global A/B comparison; unseen B vs A is diagnostic with zero training coverage for that configuration.",
+    "delay_steps": 0,
+    "regularization": 0.01,
+    "loss": "soft_l1",
+    "loss_scale": 0.3
+  },
+  "plans": [
+    {
+      "id": "r17_tesla_01",
+      "vehicle": "tesla",
+      "role": "train",
+      "timing_profile": "confirmation_short",
+      "seed": 1711,
+      "launch_throttle": 0.207,
+      "normal_brake": 0.105
+    },
+    {
+      "id": "r17_tesla_02",
+      "vehicle": "tesla",
+      "role": "train",
+      "timing_profile": "confirmation_long",
+      "seed": 1712,
+      "launch_throttle": 0.239,
+      "normal_brake": 0.13
+    },
+    {
+      "id": "r17_tesla_03",
+      "vehicle": "tesla",
+      "role": "train",
+      "timing_profile": "confirmation_short",
+      "seed": 1713,
+      "launch_throttle": 0.269,
+      "normal_brake": 0.16
+    },
+    {
+      "id": "r17_tesla_04",
+      "vehicle": "tesla",
+      "role": "train",
+      "timing_profile": "confirmation_long",
+      "seed": 1714,
+      "launch_throttle": 0.292,
+      "normal_brake": 0.184
+    },
+    {
+      "id": "r17_tesla_05",
+      "vehicle": "tesla",
+      "role": "development",
+      "timing_profile": "confirmation_short",
+      "seed": 1715,
+      "launch_throttle": 0.22,
+      "normal_brake": 0.12
+    },
+    {
+      "id": "r17_tesla_06",
+      "vehicle": "tesla",
+      "role": "development",
+      "timing_profile": "confirmation_long",
+      "seed": 1716,
+      "launch_throttle": 0.278,
+      "normal_brake": 0.164
+    },
+    {
+      "id": "r17_tesla_07",
+      "vehicle": "tesla",
+      "role": "confirmation",
+      "timing_profile": "confirmation_short",
+      "seed": 1717,
+      "launch_throttle": 0.226,
+      "normal_brake": 0.124
+    },
+    {
+      "id": "r17_tesla_08",
+      "vehicle": "tesla",
+      "role": "confirmation",
+      "timing_profile": "confirmation_long",
+      "seed": 1718,
+      "launch_throttle": 0.252,
+      "normal_brake": 0.143
+    },
+    {
+      "id": "r17_tesla_09",
+      "vehicle": "tesla",
+      "role": "confirmation",
+      "timing_profile": "confirmation_short",
+      "seed": 1719,
+      "launch_throttle": 0.282,
+      "normal_brake": 0.17
+    },
+    {
+      "id": "r17_lincoln_01",
+      "vehicle": "lincoln",
+      "role": "train",
+      "timing_profile": "confirmation_short",
+      "seed": 1711,
+      "launch_throttle": 0.207,
+      "normal_brake": 0.105
+    },
+    {
+      "id": "r17_lincoln_02",
+      "vehicle": "lincoln",
+      "role": "train",
+      "timing_profile": "confirmation_long",
+      "seed": 1712,
+      "launch_throttle": 0.239,
+      "normal_brake": 0.13
+    },
+    {
+      "id": "r17_lincoln_03",
+      "vehicle": "lincoln",
+      "role": "train",
+      "timing_profile": "confirmation_short",
+      "seed": 1713,
+      "launch_throttle": 0.269,
+      "normal_brake": 0.16
+    },
+    {
+      "id": "r17_lincoln_04",
+      "vehicle": "lincoln",
+      "role": "train",
+      "timing_profile": "confirmation_long",
+      "seed": 1714,
+      "launch_throttle": 0.292,
+      "normal_brake": 0.184
+    },
+    {
+      "id": "r17_lincoln_05",
+      "vehicle": "lincoln",
+      "role": "development",
+      "timing_profile": "confirmation_short",
+      "seed": 1715,
+      "launch_throttle": 0.22,
+      "normal_brake": 0.12
+    },
+    {
+      "id": "r17_lincoln_06",
+      "vehicle": "lincoln",
+      "role": "development",
+      "timing_profile": "confirmation_long",
+      "seed": 1716,
+      "launch_throttle": 0.278,
+      "normal_brake": 0.164
+    },
+    {
+      "id": "r17_lincoln_07",
+      "vehicle": "lincoln",
+      "role": "confirmation",
+      "timing_profile": "confirmation_short",
+      "seed": 1717,
+      "launch_throttle": 0.226,
+      "normal_brake": 0.124
+    },
+    {
+      "id": "r17_lincoln_08",
+      "vehicle": "lincoln",
+      "role": "confirmation",
+      "timing_profile": "confirmation_long",
+      "seed": 1718,
+      "launch_throttle": 0.252,
+      "normal_brake": 0.143
+    },
+    {
+      "id": "r17_lincoln_09",
+      "vehicle": "lincoln",
+      "role": "confirmation",
+      "timing_profile": "confirmation_short",
+      "seed": 1719,
+      "launch_throttle": 0.282,
+      "normal_brake": 0.17
+    },
+    {
+      "id": "r17_prius_07",
+      "vehicle": "prius",
+      "role": "confirmation",
+      "timing_profile": "confirmation_short",
+      "seed": 1717,
+      "launch_throttle": 0.226,
+      "normal_brake": 0.124
+    },
+    {
+      "id": "r17_prius_08",
+      "vehicle": "prius",
+      "role": "confirmation",
+      "timing_profile": "confirmation_long",
+      "seed": 1718,
+      "launch_throttle": 0.252,
+      "normal_brake": 0.143
+    },
+    {
+      "id": "r17_prius_09",
+      "vehicle": "prius",
+      "role": "confirmation",
+      "timing_profile": "confirmation_short",
+      "seed": 1719,
+      "launch_throttle": 0.282,
+      "normal_brake": 0.17
+    }
+  ]
+}

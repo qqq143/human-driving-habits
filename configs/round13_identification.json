@@ -1,0 +1,257 @@
+{
+  "protocol": "low-speed-identification-v1",
+  "activation": "none",
+  "base_config": "configs/simulation_baseline.json",
+  "guard": {
+    "max_speed_mps": 8.0,
+    "max_lateral_m": 1.0,
+    "route_buffer_m": 8.0,
+    "wall_timeout_seconds": 180.0
+  },
+  "plans": [
+    {
+      "id": "r13_train_01",
+      "role": "train",
+      "seed": 341,
+      "launch_throttle": 0.214,
+      "normal_brake": 0.105
+    },
+    {
+      "id": "r13_train_02",
+      "role": "train",
+      "seed": 342,
+      "launch_throttle": 0.232,
+      "normal_brake": 0.12
+    },
+    {
+      "id": "r13_train_03",
+      "role": "train",
+      "seed": 343,
+      "launch_throttle": 0.248,
+      "normal_brake": 0.14
+    },
+    {
+      "id": "r13_train_04",
+      "role": "train",
+      "seed": 344,
+      "launch_throttle": 0.259,
+      "normal_brake": 0.155
+    },
+    {
+      "id": "r13_train_05",
+      "role": "train",
+      "seed": 345,
+      "launch_throttle": 0.272,
+      "normal_brake": 0.17
+    },
+    {
+      "id": "r13_train_06",
+      "role": "train",
+      "seed": 346,
+      "launch_throttle": 0.284,
+      "normal_brake": 0.18
+    },
+    {
+      "id": "r13_train_07",
+      "role": "train",
+      "seed": 347,
+      "launch_throttle": 0.292,
+      "normal_brake": 0.195
+    },
+    {
+      "id": "r13_train_08",
+      "role": "train",
+      "seed": 348,
+      "launch_throttle": 0.298,
+      "normal_brake": 0.205
+    },
+    {
+      "id": "r13_validation_09",
+      "role": "validation",
+      "seed": 349,
+      "launch_throttle": 0.238,
+      "normal_brake": 0.125
+    },
+    {
+      "id": "r13_validation_10",
+      "role": "validation",
+      "seed": 350,
+      "launch_throttle": 0.253,
+      "normal_brake": 0.145
+    },
+    {
+      "id": "r13_validation_11",
+      "role": "validation",
+      "seed": 351,
+      "launch_throttle": 0.269,
+      "normal_brake": 0.165
+    },
+    {
+      "id": "r13_validation_12",
+      "role": "validation",
+      "seed": 352,
+      "launch_throttle": 0.287,
+      "normal_brake": 0.185
+    }
+  ],
+  "schedule": [
+    [
+      "hold",
+      2
+    ],
+    [
+      "creep",
+      4
+    ],
+    [
+      "coast",
+      1
+    ],
+    [
+      "launch",
+      2.5
+    ],
+    [
+      "brake",
+      1.5
+    ],
+    [
+      "coast",
+      0.8
+    ],
+    [
+      "launch",
+      2.5
+    ],
+    [
+      "gentle_brake",
+      2
+    ],
+    [
+      "coast",
+      0.8
+    ],
+    [
+      "launch",
+      2.2
+    ],
+    [
+      "gentle_brake",
+      0.15
+    ],
+    [
+      "coast",
+      0.4
+    ],
+    [
+      "launch",
+      0.75
+    ],
+    [
+      "gentle_brake",
+      0.15
+    ],
+    [
+      "coast",
+      0.45
+    ],
+    [
+      "launch",
+      0.85
+    ],
+    [
+      "gentle_brake",
+      0.15
+    ],
+    [
+      "coast",
+      0.35
+    ],
+    [
+      "gentle_brake",
+      2.3
+    ],
+    [
+      "hold",
+      2
+    ],
+    [
+      "launch",
+      2.35
+    ],
+    [
+      "brake",
+      2
+    ],
+    [
+      "hold",
+      2
+    ]
+  ],
+  "creep_throttle": 0.24,
+  "gentle_brake": 0.1,
+  "model": {
+    "dt": 0.05,
+    "delay_steps": 2,
+    "minimum_samples": 40,
+    "minimum_runs": 2,
+    "max_validation_rmse_mps": 0.15,
+    "max_validation_peak_mps": 0.5,
+    "regularization": 0.01,
+    "hysteresis_mps": 0.03
+  },
+  "rollout": {
+    "horizons_seconds": [
+      1.0,
+      3.0
+    ],
+    "stride_seconds": 0.5,
+    "minimum_windows_per_run": 20,
+    "max_rmse_mps": 0.3,
+    "max_peak_mps": 0.7,
+    "minimum_supported_fraction": 0.95
+  },
+  "notes": "Bound the two historical comparators. Fixed roles before acquisition. Three short brake/release controls plus sustained brake, hold and restart. No confirmation telemetry enters fitting or domain estimation. Keep round 12 scoring unchanged.",
+  "velocity_signal": "speed_norm",
+  "creep_pulse_period_s": 0.6,
+  "creep_pulse_on_s": 0.2,
+  "historical_evaluation": "reports/low_speed/evaluation_20261125T021225.457481+0000_6f7edb1e",
+  "stop_evaluation": {
+    "near_zero_mps": 0.05,
+    "consecutive_frames": 3,
+    "max_abs_timing_frames": 2,
+    "lookback_frames": 6,
+    "lookahead_frames": 8,
+    "fast_entry_mps": 0.5,
+    "min_control_runs": 2,
+    "max_false_stops": 0,
+    "control_max_entry_mps": 3.5,
+    "control_tail_frames": 3,
+    "minimum_event_runs": 2
+  },
+  "previous_confirm": "reports/round12/confirm_20261125T025552.331984+0000_4187ea39",
+  "previous_confirm_sha256": "63093ff2c6a421629a5cc08cc1179e2210c3504f258b3bb838996859bfcfe65e",
+  "round13_model": {
+    "response_features": [
+      "speed",
+      "acceleration",
+      "brake",
+      "brake_change",
+      "throttle_change"
+    ],
+    "neighbors": 5,
+    "train_radius_quantile": 0.95,
+    "support_fields": {
+      "braking": [
+        "acceleration"
+      ],
+      "release": [
+        "acceleration",
+        "negative_brake_change"
+      ],
+      "coast": [
+        "acceleration"
+      ]
+    }
+  }
+}

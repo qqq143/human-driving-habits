@@ -1,0 +1,170 @@
+{
+  "schema": "round19-model3-v1",
+  "parent": "reports/round18/freeze_20261126T074051.376339Z_c2445060",
+  "parent_sha256": "0f8cfec509460e28436b91e2633df576d47b3acd5eed4293562be8fdda1b6055",
+  "opened": "reports/round18/confirm_20261126T074430.150979Z_3e4d7939",
+  "opened_sha256": "0db470ad38334eed061a9971947a0f2c58a03080ed21b2460c3f370a05375c7a",
+  "study": {
+    "k": 7,
+    "history_frames": [
+      2,
+      4,
+      8
+    ],
+    "braking_min_delta_mps": 0.5,
+    "engagement_min_mps": 0.05,
+    "decision_probability": 0.5,
+    "minimum_comparable_runs": 3,
+    "selection": "For each transition, a strict majority of eligible whole training folds must improve target speed RMSE and balanced detection jointly; total control false positives and missed transitions must not increase. Require a strict reduction in missed events. Replicate both benefits in independent development runs before selection.",
+    "development_gate": "Target event timing and whole-window completion improve over R18, no additional false starts/stops or single-step failing states. Historical R18 confirmation is diagnosis only."
+  },
+  "solver": {
+    "normal_modes": [
+      "hold",
+      "creep",
+      "launch",
+      "moving",
+      "braking"
+    ],
+    "independent_selection": "First observed origin at or after the midpoint occurrence of each R18 regime in each solver_holdout trip. Identical frames for cold and previous-cycle warm requests. All states including unsupported retained.",
+    "bank_targets": [
+      0,
+      0.03,
+      -0.03,
+      0.12,
+      -0.12,
+      0.24,
+      -0.24,
+      0.45,
+      -0.45
+    ],
+    "witness_targets": [
+      0,
+      0.015,
+      -0.015,
+      0.06,
+      -0.06,
+      0.15,
+      -0.15,
+      0.24,
+      -0.24,
+      0.48,
+      -0.48
+    ],
+    "readback_atol": 0.000001,
+    "reserve_multiplier": 1.5,
+    "minimum_publication_reserve_ms": 5,
+    "required_witness_modes": [
+      "launch",
+      "moving",
+      "braking",
+      "hold",
+      "creep"
+    ],
+    "selection": "SLSQP with isolated invalid proposals first; bounded search if any original state lacks a timely feasible decision. Select before independent scoring."
+  },
+  "short": {
+    "seed": 19091,
+    "independent_seed": 19092,
+    "goal_station_m": 45,
+    "independent_route": "First frozen straight on a different road than the acquisition start, using deterministic map waypoint order and the same route and stop rules."
+  },
+  "plans": [
+    {
+      "id": "r19_train_01",
+      "role": "train",
+      "seed": 19001,
+      "timing_profile": "confirmation_short",
+      "launch_throttle": 0.23,
+      "normal_brake": 0.11
+    },
+    {
+      "id": "r19_train_02",
+      "role": "train",
+      "seed": 19002,
+      "timing_profile": "confirmation_long",
+      "launch_throttle": 0.25,
+      "normal_brake": 0.14
+    },
+    {
+      "id": "r19_train_03",
+      "role": "train",
+      "seed": 19003,
+      "timing_profile": "confirmation_short",
+      "launch_throttle": 0.265,
+      "normal_brake": 0.16
+    },
+    {
+      "id": "r19_train_04",
+      "role": "train",
+      "seed": 19004,
+      "timing_profile": "confirmation_long",
+      "launch_throttle": 0.24,
+      "normal_brake": 0.12
+    },
+    {
+      "id": "r19_development_01",
+      "role": "development",
+      "seed": 19005,
+      "timing_profile": "confirmation_short",
+      "launch_throttle": 0.235,
+      "normal_brake": 0.115
+    },
+    {
+      "id": "r19_development_02",
+      "role": "development",
+      "seed": 19006,
+      "timing_profile": "confirmation_long",
+      "launch_throttle": 0.259,
+      "normal_brake": 0.143
+    },
+    {
+      "id": "r19_solver_holdout_01",
+      "role": "solver_holdout",
+      "seed": 19007,
+      "timing_profile": "confirmation_short",
+      "launch_throttle": 0.242,
+      "normal_brake": 0.119
+    },
+    {
+      "id": "r19_solver_holdout_02",
+      "role": "solver_holdout",
+      "seed": 19008,
+      "timing_profile": "confirmation_long",
+      "launch_throttle": 0.253,
+      "normal_brake": 0.147
+    },
+    {
+      "id": "r19_confirmation_01",
+      "role": "confirmation",
+      "seed": 19009,
+      "timing_profile": "confirmation_short",
+      "launch_throttle": 0.231,
+      "normal_brake": 0.112
+    },
+    {
+      "id": "r19_confirmation_02",
+      "role": "confirmation",
+      "seed": 19010,
+      "timing_profile": "confirmation_long",
+      "launch_throttle": 0.247,
+      "normal_brake": 0.132
+    },
+    {
+      "id": "r19_confirmation_03",
+      "role": "confirmation",
+      "seed": 19011,
+      "timing_profile": "confirmation_short",
+      "launch_throttle": 0.264,
+      "normal_brake": 0.154
+    },
+    {
+      "id": "r19_confirmation_04",
+      "role": "confirmation",
+      "seed": 19012,
+      "timing_profile": "confirmation_long",
+      "launch_throttle": 0.239,
+      "normal_brake": 0.121
+    }
+  ]
+}

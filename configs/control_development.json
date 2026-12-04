@@ -1,0 +1,14 @@
+{
+  "protocol": "actuator-slew-development-v1",
+  "geometry": "reports/round10/geometry_75c8f581140b/geometry.json",
+  "context_config": "configs/round10_context.json",
+  "throttle_rise_per_second": 0.3,
+  "brake_rise_per_second": 0.6,
+  "minimum_relative_jerk_p95_gain": 0.2,
+  "max_jerk_p95_mps3": 10.0,
+  "max_jerk_peak_mps3": 50.0,
+  "repeats_development": 1,
+  "repeats_confirmation": 3,
+  "candidate_budget": 1,
+  "scope": "One fixed engineering candidate on exposed CARLA routes; no personal parameter calibration or activation"
+}

@@ -1,0 +1,17 @@
+{
+  "protocol": "conditional-habit-development-v1",
+  "source_audit": "reports/round10/audit_20261112T222447.450685Z_03d7058e",
+  "allowed_roles": ["train", "validation"],
+  "minimum_events_per_trip": 3,
+  "minimum_personal_trips": 2,
+  "minimum_personal_seconds": 30.0,
+  "maximum_relative_trip_range": 0.75,
+  "prior_strengths": [1.0, 3.0, 6.0],
+  "minimum_relative_mae_gain": 0.01,
+  "maximum_user_mae_regression": 0.05,
+  "near_zero_mae_mps2": 0.01,
+  "selection": "validation driver-equal, then trip-equal MAE of condition-specific trip medians",
+  "test_policy": "Previous test content remains locked; validation is exposed development data",
+  "purpose": "Observed regular acceleration/deceleration magnitude, not future speed or a control command",
+  "activation": "forbidden_offline_development_only"
+}

@@ -1,0 +1,23 @@
+{
+  "protocol": "local-pooled-forecast-v1",
+  "data_root": "data/raw/drivedna_sample",
+  "data_protocol": "configs/round5_protocol.json",
+  "task": "configs/prediction_task.json",
+  "reference_run": "models/round8/20261110T175135.327959Z_9a2a03f5",
+  "reference_candidate": "models/forecast_development/20261113T120242.056338Z_e50d7dbb/regime_residual_10000",
+  "seed": 42,
+  "split": {"train_fraction": 0.6, "validation_fraction": 0.2, "test_fraction": 0.2},
+  "vehicle_policy": "provenance_only; no vehicle selection, partitioning, feature, fitting or model routing",
+  "architectures": ["regime_residual"],
+  "alphas": [10000.0],
+  "minimum_regime_training_windows": 200,
+  "minimum_regime_training_trips": 2,
+  "shared_ridge_alpha": 1000.0,
+  "weighting": "equal dataset/driver total weight; equal windows within driver",
+  "minimum_relative_rmse_gain": 0.02,
+  "maximum_user_rmse_regression": 0.05,
+  "max_window_array_bytes": 1500000000,
+  "test_policy": "Preserve all historical roles; test gets source/quality checks only, no forecast windows, fitting or scoring",
+  "hyperparameter_selection": "none; reuse frozen architecture and alpha to isolate expanded data",
+  "activation": "none"
+}

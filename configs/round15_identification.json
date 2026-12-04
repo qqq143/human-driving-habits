@@ -1,0 +1,546 @@
+{
+  "protocol": "low-speed-identification-v1",
+  "activation": "none",
+  "base_config": "configs/simulation_baseline.json",
+  "guard": {
+    "max_speed_mps": 8.0,
+    "max_lateral_m": 1.0,
+    "route_buffer_m": 8.0,
+    "wall_timeout_seconds": 180.0
+  },
+  "plans": [
+    {
+      "id": "r15_validation_01",
+      "role": "validation",
+      "seed": 561,
+      "launch_throttle": 0.217,
+      "normal_brake": 0.118,
+      "timing_profile": "short_wait"
+    },
+    {
+      "id": "r15_validation_02",
+      "role": "validation",
+      "seed": 562,
+      "launch_throttle": 0.245,
+      "normal_brake": 0.144,
+      "timing_profile": "short_wait"
+    },
+    {
+      "id": "r15_validation_03",
+      "role": "validation",
+      "seed": 563,
+      "launch_throttle": 0.287,
+      "normal_brake": 0.179,
+      "timing_profile": "short_wait"
+    },
+    {
+      "id": "r15_validation_04",
+      "role": "validation",
+      "seed": 564,
+      "launch_throttle": 0.217,
+      "normal_brake": 0.118,
+      "timing_profile": "long_wait"
+    },
+    {
+      "id": "r15_validation_05",
+      "role": "validation",
+      "seed": 565,
+      "launch_throttle": 0.245,
+      "normal_brake": 0.144,
+      "timing_profile": "long_wait"
+    },
+    {
+      "id": "r15_validation_06",
+      "role": "validation",
+      "seed": 566,
+      "launch_throttle": 0.287,
+      "normal_brake": 0.179,
+      "timing_profile": "long_wait"
+    }
+  ],
+  "schedule": [
+    [
+      "hold",
+      2
+    ],
+    [
+      "coast",
+      0.35
+    ],
+    [
+      "creep",
+      4
+    ],
+    [
+      "coast",
+      0.85
+    ],
+    [
+      "launch",
+      2.5
+    ],
+    [
+      "brake",
+      1.5
+    ],
+    [
+      "coast",
+      0.5
+    ],
+    [
+      "launch",
+      2.5
+    ],
+    [
+      "gentle_brake",
+      2
+    ],
+    [
+      "coast",
+      0.6
+    ],
+    [
+      "launch",
+      2.2
+    ],
+    [
+      "brake",
+      0.15
+    ],
+    [
+      "coast",
+      0.2
+    ],
+    [
+      "launch",
+      0.45
+    ],
+    [
+      "gentle_brake",
+      0.15
+    ],
+    [
+      "coast",
+      0.25
+    ],
+    [
+      "launch",
+      0.75
+    ],
+    [
+      "gentle_brake",
+      0.15
+    ],
+    [
+      "coast",
+      0.35
+    ],
+    [
+      "launch",
+      0.85
+    ],
+    [
+      "gentle_brake",
+      0.15
+    ],
+    [
+      "coast",
+      0.35
+    ],
+    [
+      "gentle_brake",
+      2.3
+    ],
+    [
+      "hold",
+      2
+    ],
+    [
+      "coast",
+      0.35
+    ],
+    [
+      "launch",
+      2.35
+    ],
+    [
+      "brake",
+      2
+    ],
+    [
+      "hold",
+      2
+    ],
+    [
+      "gentle_brake",
+      0.35
+    ],
+    [
+      "coast",
+      0.45
+    ]
+  ],
+  "creep_throttle": 0.24,
+  "gentle_brake": 0.1,
+  "model": {
+    "dt": 0.05,
+    "delay_steps": 2,
+    "minimum_samples": 40,
+    "minimum_runs": 2,
+    "max_validation_rmse_mps": 0.15,
+    "max_validation_peak_mps": 0.5,
+    "regularization": 0.01,
+    "hysteresis_mps": 0.03
+  },
+  "rollout": {
+    "horizons_seconds": [
+      1.0,
+      3.0
+    ],
+    "stride_seconds": 0.5,
+    "minimum_windows_per_run": 20,
+    "max_rmse_mps": 0.3,
+    "max_peak_mps": 0.7,
+    "minimum_supported_fraction": 0.95
+  },
+  "notes": "Fixed independent confirmations with two release timing schedules and matched three pedal magnitudes. Training is available in the R14 binding, no separate training supplement.",
+  "velocity_signal": "speed_norm",
+  "creep_pulse_period_s": 0.6,
+  "creep_pulse_on_s": 0.2,
+  "historical_evaluation": "reports/low_speed/evaluation_20261125T021225.457481+0000_6f7edb1e",
+  "stop_evaluation": {
+    "near_zero_mps": 0.05,
+    "consecutive_frames": 3,
+    "max_abs_timing_frames": 2,
+    "lookback_frames": 6,
+    "lookahead_frames": 8,
+    "fast_entry_mps": 0.5,
+    "min_control_runs": 2,
+    "max_false_stops": 0,
+    "control_max_entry_mps": 3.5,
+    "control_tail_frames": 3,
+    "minimum_event_runs": 2
+  },
+  "previous_confirm": "reports/round14/confirm_20261125T084546.817556+0000_ed3edcaa",
+  "previous_confirm_sha256": "eac817e679e7df8ff6c4e5c8238f79efc96d658d2fd2d30f1065ced6f4c4a5e0",
+  "round13_model": {
+    "response_features": [
+      "speed",
+      "acceleration",
+      "brake",
+      "brake_change",
+      "throttle_change"
+    ],
+    "neighbors": 5,
+    "train_radius_quantile": 0.95,
+    "support_fields": {
+      "braking": [
+        "acceleration"
+      ],
+      "release": [
+        "acceleration",
+        "negative_brake_change"
+      ],
+      "coast": [
+        "acceleration"
+      ]
+    }
+  },
+  "round14_policy": {
+    "launch_neighbors": 5,
+    "onset_neighbors": 3,
+    "pedal_exposure_s": 6.0,
+    "moving_history_frames": [
+      2,
+      4,
+      6
+    ],
+    "brake_neighbors": 5,
+    "historical_features": [
+      "v",
+      "a",
+      "brake",
+      "delta_brake",
+      "delta_throttle",
+      "brake_age_s",
+      "dv_2",
+      "dv_4",
+      "dv_6",
+      "prior_throttle_mean",
+      "gear",
+      "past_gear_change"
+    ],
+    "movement_threshold_mps": 0.05,
+    "fast_approach_delta_mps": 0.5,
+    "approach_entry_mps": [
+      0.5,
+      3.5
+    ],
+    "continue_frames": 6,
+    "approach_admission": "Strictly higher balanced accuracy in more than half of eligible whole-run folds, pooled lower approach RMSE, no more false fast calls and no extra predicted near-zero on continuing cases. Otherwise diagnostic only.",
+    "release_admission": "Only train-supported extrema for moving/release acceleration and previous_brake-minus-brake. Require more complete valid controls on opened development with no additional false stops.",
+    "launch_admission": "Train whole-run held-out and opened development: improve on-time restarts with no extra false launches on measured stationary brake-release controls.",
+    "release_control_minimum_frames": 3,
+    "minimum_release_control_runs": 2,
+    "meaningful_divergence_mps": 0.02,
+    "meaningful_divergence_mps2": 0.5
+  },
+  "primary_freeze_sha256": "beae209cc3b315f76be3f9527f0a8686f64d834e84c437f45fff8ff27d96f261",
+  "timing_profiles": {
+    "short_wait": [
+      [
+        "hold",
+        2
+      ],
+      [
+        "coast",
+        0.35
+      ],
+      [
+        "creep",
+        4
+      ],
+      [
+        "coast",
+        0.85
+      ],
+      [
+        "launch",
+        2.5
+      ],
+      [
+        "brake",
+        1.5
+      ],
+      [
+        "coast",
+        0.5
+      ],
+      [
+        "launch",
+        2.5
+      ],
+      [
+        "gentle_brake",
+        2
+      ],
+      [
+        "coast",
+        0.6
+      ],
+      [
+        "launch",
+        2.2
+      ],
+      [
+        "brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.2
+      ],
+      [
+        "launch",
+        0.45
+      ],
+      [
+        "gentle_brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.25
+      ],
+      [
+        "launch",
+        0.75
+      ],
+      [
+        "gentle_brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.35
+      ],
+      [
+        "launch",
+        0.85
+      ],
+      [
+        "gentle_brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.35
+      ],
+      [
+        "gentle_brake",
+        2.3
+      ],
+      [
+        "hold",
+        2
+      ],
+      [
+        "coast",
+        0.35
+      ],
+      [
+        "launch",
+        2.35
+      ],
+      [
+        "brake",
+        2
+      ],
+      [
+        "hold",
+        2
+      ],
+      [
+        "gentle_brake",
+        0.35
+      ],
+      [
+        "coast",
+        0.45
+      ]
+    ],
+    "long_wait": [
+      [
+        "hold",
+        2
+      ],
+      [
+        "coast",
+        1.1
+      ],
+      [
+        "creep",
+        4
+      ],
+      [
+        "coast",
+        1.2
+      ],
+      [
+        "launch",
+        2.5
+      ],
+      [
+        "brake",
+        1.5
+      ],
+      [
+        "coast",
+        1.1
+      ],
+      [
+        "launch",
+        2.5
+      ],
+      [
+        "gentle_brake",
+        2
+      ],
+      [
+        "coast",
+        1.0
+      ],
+      [
+        "launch",
+        2.2
+      ],
+      [
+        "brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.45
+      ],
+      [
+        "launch",
+        0.45
+      ],
+      [
+        "gentle_brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.55
+      ],
+      [
+        "launch",
+        0.75
+      ],
+      [
+        "gentle_brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.65
+      ],
+      [
+        "launch",
+        0.85
+      ],
+      [
+        "gentle_brake",
+        0.15
+      ],
+      [
+        "coast",
+        0.35
+      ],
+      [
+        "gentle_brake",
+        2.3
+      ],
+      [
+        "hold",
+        2
+      ],
+      [
+        "coast",
+        1.1
+      ],
+      [
+        "launch",
+        2.35
+      ],
+      [
+        "brake",
+        2
+      ],
+      [
+        "hold",
+        2
+      ],
+      [
+        "gentle_brake",
+        0.35
+      ],
+      [
+        "coast",
+        0.9
+      ]
+    ]
+  },
+  "round15_policy": {
+    "full_brake": 1.0,
+    "motion_threshold_mps": 0.05,
+    "minimum_training_runs": 2,
+    "selection": {
+      "full_release": "more complete matched stationary full-release controls with no new false motion on old development, stable response across training runs",
+      "handoff": "recover old paired stopping regressions, preserve timely restart count, improve stop count on old development; report other degradations",
+      "combined": "both individual criteria on development plus no loss of either specialty when combined"
+    },
+    "training": "Only inherited complete historical train roles; R14 validation 07-10 for development, six entirely new validation runs for confirmation."
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "protocol": "low-speed-identification-v1",
+  "activation": "none",
+  "base_config": "configs/simulation_baseline.json",
+  "guard": {
+    "max_speed_mps": 8.0,
+    "max_lateral_m": 1.0,
+    "route_buffer_m": 8.0,
+    "wall_timeout_seconds": 180.0
+  },
+  "plans": [
+    {
+      "id": "r11_train_1",
+      "role": "train",
+      "seed": 111,
+      "launch_throttle": 0.21,
+      "normal_brake": 0.1
+    },
+    {
+      "id": "r11_train_2",
+      "role": "train",
+      "seed": 112,
+      "launch_throttle": 0.235,
+      "normal_brake": 0.115
+    },
+    {
+      "id": "r11_train_3",
+      "role": "train",
+      "seed": 113,
+      "launch_throttle": 0.27,
+      "normal_brake": 0.18
+    },
+    {
+      "id": "r11_train_4",
+      "role": "train",
+      "seed": 114,
+      "launch_throttle": 0.295,
+      "normal_brake": 0.22
+    },
+    {
+      "id": "r11_validation_5",
+      "role": "validation",
+      "seed": 121,
+      "launch_throttle": 0.225,
+      "normal_brake": 0.105
+    },
+    {
+      "id": "r11_validation_6",
+      "role": "validation",
+      "seed": 122,
+      "launch_throttle": 0.255,
+      "normal_brake": 0.15
+    }
+  ],
+  "schedule": [
+    [
+      "hold",
+      2
+    ],
+    [
+      "creep",
+      4
+    ],
+    [
+      "coast",
+      1
+    ],
+    [
+      "launch",
+      2.5
+    ],
+    [
+      "brake",
+      1.5
+    ],
+    [
+      "coast",
+      0.8
+    ],
+    [
+      "launch",
+      2.5
+    ],
+    [
+      "gentle_brake",
+      2
+    ],
+    [
+      "coast",
+      0.8
+    ],
+    [
+      "brake",
+      2
+    ],
+    [
+      "hold",
+      2
+    ]
+  ],
+  "creep_throttle": 0.24,
+  "gentle_brake": 0.1,
+  "model": {
+    "dt": 0.05,
+    "delay_steps": 2,
+    "minimum_samples": 40,
+    "minimum_runs": 2,
+    "max_validation_rmse_mps": 0.15,
+    "max_validation_peak_mps": 0.5,
+    "regularization": 0.01,
+    "hysteresis_mps": 0.03
+  },
+  "rollout": {
+    "horizons_seconds": [
+      1.0,
+      3.0
+    ],
+    "stride_seconds": 0.5,
+    "minimum_windows_per_run": 20,
+    "max_rmse_mps": 0.3,
+    "max_peak_mps": 0.7,
+    "minimum_supported_fraction": 0.95
+  },
+  "notes": "Predeclared new entire runs. Include only the four original train runs in fitting. The two new validation runs are reserved for single frozen confirmation. No adjustment to thresholds.",
+  "velocity_signal": "speed_norm",
+  "creep_pulse_period_s": 0.6,
+  "creep_pulse_on_s": 0.2,
+  "parent_training": {
+    "capture": "reports/low_speed/capture_20261115T054435.844373+0000_1a66c862",
+    "sha256": "0c0bdc512d4b140d07e25c11afe088786261ae69e1797b934c338091f14055ad"
+  }
+}

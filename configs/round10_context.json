@@ -1,0 +1,95 @@
+{
+  "protocol": "round10-context-v1",
+  "source_run": "models/round8/20261110T175135.327959Z_9a2a03f5",
+  "events": {
+    "min_abs_acceleration_mps2": 0.1,
+    "max_abs_acceleration_mps2": 3.0,
+    "min_event_seconds": 0.3,
+    "speed_bands_mps": [
+      0,
+      5,
+      15,
+      25,
+      90
+    ],
+    "minimum_train_trips": 2,
+    "minimum_events_each_trip": 3,
+    "minimum_train_events": 10,
+    "minimum_support_seconds": 30,
+    "minimum_validation_events": 3,
+    "max_validation_relative_difference": 1.0
+  },
+  "policy": {
+    "context_period_seconds": 0.1,
+    "stale_seconds": 0.2,
+    "curve_enter_per_m": 0.01,
+    "curve_exit_per_m": 0.007,
+    "enter_confirm_seconds": 0.3,
+    "exit_stable_seconds": 1.0,
+    "minimum_hold_seconds": 2.0,
+    "transition_seconds": 2.0,
+    "cruise_speed_mps": 4.5,
+    "curve_speed_mps": 4.0,
+    "region_speed_mps": 3.0,
+    "acceleration_mps2": 1.2,
+    "deceleration_mps2": 1.5,
+    "jerk_mps3": 1.5,
+    "constraint_deceleration_mps2": 1.0,
+    "anticipation_margin_m": 5.0,
+    "bounds": {
+      "acceleration_mps2": [
+        0.6,
+        1.5
+      ],
+      "deceleration_mps2": [
+        0.8,
+        2.0
+      ],
+      "jerk_mps3": [
+        0.8,
+        2.0
+      ]
+    },
+    "parking_capture_distance_m": 1.5,
+    "parking_capture_speed_mps": 0.5
+  },
+  "safety": {
+    "emergency_deceleration_mps2": 6.0,
+    "emergency_margin_m": 0.3
+  },
+  "continuous": {
+    "extension_before_m": 20.0,
+    "extension_after_m": 35.0,
+    "timeout_seconds": 100.0,
+    "wall_timeout_seconds": 240.0,
+    "max_lateral_error_m": 1.5,
+    "max_stop_position_error_m": 2.0,
+    "max_speed_overshoot_mps": 0.5,
+    "max_jerk_p95_mps3": 20.0,
+    "minimum_completion": 0.97
+  },
+  "non_interference": {
+    "position_m": 0.0001,
+    "speed_mps": 0.0001,
+    "control": 1e-06,
+    "time_s": 1e-06
+  },
+  "cases": [
+    "curve_stop",
+    "low_speed_zone",
+    "curve_zone_overlap"
+  ],
+  "repeats": 3,
+  "calibration_multipliers": [
+    0.8,
+    1.0,
+    1.2
+  ],
+  "test_policy": "No previous test labels read; no new blind test claim",
+  "limitations": [
+    "Experimental map regions, not real geographical labels",
+    "No traffic, pedestrian or weather-physics claims",
+    "Prediction model remains outside planning and control",
+    "Equal trip aggregation; one driver-vehicle cannot establish multi-user benefit"
+  ]
+}

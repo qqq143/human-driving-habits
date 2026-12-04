@@ -1,0 +1,120 @@
+{
+  "protocol": "low-speed-identification-v1",
+  "activation": "none",
+  "base_config": "configs/simulation_baseline.json",
+  "guard": {
+    "max_speed_mps": 8.0,
+    "max_lateral_m": 1.0,
+    "route_buffer_m": 8.0,
+    "wall_timeout_seconds": 180.0
+  },
+  "plans": [
+    {
+      "id": "train_1",
+      "role": "train",
+      "seed": 42,
+      "launch_throttle": 0.22,
+      "normal_brake": 0.08
+    },
+    {
+      "id": "train_2",
+      "role": "train",
+      "seed": 43,
+      "launch_throttle": 0.24,
+      "normal_brake": 0.12
+    },
+    {
+      "id": "train_3",
+      "role": "train",
+      "seed": 44,
+      "launch_throttle": 0.28,
+      "normal_brake": 0.16
+    },
+    {
+      "id": "train_4",
+      "role": "train",
+      "seed": 45,
+      "launch_throttle": 0.3,
+      "normal_brake": 0.2
+    },
+    {
+      "id": "validation_1",
+      "role": "validation",
+      "seed": 46,
+      "launch_throttle": 0.23,
+      "normal_brake": 0.1
+    },
+    {
+      "id": "validation_2",
+      "role": "validation",
+      "seed": 47,
+      "launch_throttle": 0.26,
+      "normal_brake": 0.14
+    }
+  ],
+  "schedule": [
+    [
+      "hold",
+      2.0
+    ],
+    [
+      "creep",
+      6.0
+    ],
+    [
+      "coast",
+      2.0
+    ],
+    [
+      "gentle_brake",
+      3.0
+    ],
+    [
+      "hold",
+      2.0
+    ],
+    [
+      "launch",
+      3.0
+    ],
+    [
+      "coast",
+      2.0
+    ],
+    [
+      "brake",
+      3.0
+    ],
+    [
+      "hold",
+      2.0
+    ]
+  ],
+  "creep_throttle": 0.24,
+  "gentle_brake": 0.06,
+  "model": {
+    "dt": 0.05,
+    "delay_steps": 2,
+    "minimum_samples": 40,
+    "minimum_runs": 2,
+    "max_validation_rmse_mps": 0.15,
+    "max_validation_peak_mps": 0.5,
+    "regularization": 0.01,
+    "hysteresis_mps": 0.03
+  },
+  "rollout": {
+    "horizons_seconds": [
+      1.0,
+      3.0
+    ],
+    "stride_seconds": 0.5,
+    "minimum_windows_per_run": 20,
+    "max_rmse_mps": 0.3,
+    "max_peak_mps": 0.7,
+    "minimum_supported_fraction": 0.95
+  },
+  "notes": "Development revision after training traces showed near-zero response below throttle 0.2. Fixed pulses; same acceptance thresholds. Original speed norm retained for compatibility; forward projection is diagnostic. Earlier validation is development evidence, not blind confirmation.",
+  "velocity_signal": "speed_norm",
+  "creep_pulse_period_s": 0.6,
+  "creep_pulse_on_s": 0.2
+}

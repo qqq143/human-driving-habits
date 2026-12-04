@@ -1,0 +1,21 @@
+{
+  "protocol_version": "bounded-feedback-v1",
+  "scenarios": ["straight", "stop", "curve"],
+  "repeats": 3,
+  "transition_seconds": 2.0,
+  "effective_at_s": 0.0,
+  "temporary_lifetime_hours": 24,
+  "minimum_metric_samples": 10,
+  "minimum_relative_improvement": 0.05,
+  "maximum_runtime_ratio": 1.35,
+  "maximum_lateral_increase_m": 0.15,
+  "maximum_stop_error_increase_m": 0.25,
+  "maximum_other_scene_jerk_ratio": 1.1,
+  "emergency_deceleration_mps2": 6.0,
+  "emergency_margin_m": 0.5,
+  "rules": {
+    "softer_start": {"scenarios": ["straight", "stop"], "metric": "start_acceleration_p90_mps2", "changes": {"acceleration_ramp_mps2": {"multiplier": 0.8, "minimum": 0.4, "maximum": 1.2, "unit": "m/s^2"}}},
+    "smoother_deceleration": {"scenarios": ["stop"], "metric": "deceleration_jerk_abs_p90_mps3", "changes": {"stop_deceleration_mps2": {"multiplier": 0.8, "minimum": 0.8, "maximum": 1.5, "unit": "m/s^2"}, "reference_jerk_limit_mps3": {"default_request": 2.0, "multiplier": 0.8, "minimum": 1.0, "maximum": 3.0, "unit": "m/s^3"}}},
+    "slower_curve": {"scenarios": ["curve"], "metric": "curve_speed_p50_mps", "changes": {"cruise_speed_mps": {"multiplier": 0.85, "minimum": 2.5, "maximum": 4.0, "unit": "m/s"}}}
+  }
+}

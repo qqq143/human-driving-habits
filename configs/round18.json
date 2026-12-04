@@ -1,0 +1,82 @@
+{
+  "schema": "round18-low-speed-v1",
+  "vehicle": "vehicle.tesla.model3",
+  "physics_sha256": "37f60ca48f1dd4701c9a9099e3eb878cf353efadb78ef9b3183cd1ade11bbc51",
+  "source_freeze": "reports/round17/freeze_20261125T232612.544256+0000_d97f852a",
+  "source_sha256": "fab2b011215db77359f0df13bc2a20a71f00809e6a85f9a217ab665d8830c264",
+  "opened_evaluation": "reports/round17/confirm_20261125T232911.063089+0000_f359c318",
+  "opened_sha256": "47c32d271f9ef376bc1357001e22701b12f4bfd506dc176c746ffff4132b66f3",
+  "training": "Exact 36 whole-run IDs of the R16 freeze; original component-specific supports retained in frozen comparator.",
+  "development": [
+    "r17_tesla_05",
+    "r17_tesla_06",
+    "r17_tesla_07",
+    "r17_tesla_08",
+    "r17_tesla_09"
+  ],
+  "physics_domain": "Historical training shares blueprint/map/route and 0.05 s clock. Full static actor hash is required of all R17 development and new acquisitions.",
+  "fit": {
+    "k": 7,
+    "tie_decimals": 12,
+    "near_zero_mps": 0.05,
+    "minimum_cell_runs": 2,
+    "method": "Five-state empirical speed transition. Separate neutral, powered, release, zero-pedal coast, stationary hold and braking subphases. Use whole-run-excluded local predictions to fit one convex transport coefficient per state. Preserve observed support per state and nonnegative target magnitude; no clipping of a negative rollout."
+  },
+  "audit": {
+    "signal_fields": [
+      "vz_mps",
+      "sim_az_mps2"
+    ],
+    "fields_timing": "body values at or before origin; never use target-frame velocity or acceleration as input",
+    "admission": "More than half of comparable LO-run folds gain balanced accuracy, lower rapid RMSE, no extra predicted stops or rapid calls on continuing controls; future rollouts require a causal transition for any new state."
+  },
+  "selection": {
+    "structural": "Select if it improves at least two of three developmental families (braking RMSE and pre-stop peak; timely complete stop plus restart count; more completed windows and lower common-window RMSE), with no more false stops/motion on eligible moving/stationary release controls. Report every individual regression. Preserve original full gates for confirmation.",
+    "precision": "If the structural change is unsupported, select the deterministic R16 variant only with reproducible native inputs, unchanged or better completed-window count, timely complete stops and restarts, and no additional failing state/runs or false starts/stops. Otherwise do not freeze."
+  },
+  "planner": "collect independent confirmations after freeze, expected 703 and 766 rows per inherited timing profile; same normal, sustained brake, short-brake controls, hold, full/partial release and restart conditions.",
+  "plans": [
+    {
+      "id": "r18_tesla_01",
+      "role": "validation",
+      "seed": 1811,
+      "timing_profile": "confirmation_short",
+      "launch_throttle": 0.227,
+      "normal_brake": 0.118
+    },
+    {
+      "id": "r18_tesla_02",
+      "role": "validation",
+      "seed": 1812,
+      "timing_profile": "confirmation_long",
+      "launch_throttle": 0.247,
+      "normal_brake": 0.139
+    },
+    {
+      "id": "r18_tesla_03",
+      "role": "validation",
+      "seed": 1813,
+      "timing_profile": "confirmation_short",
+      "launch_throttle": 0.265,
+      "normal_brake": 0.151
+    },
+    {
+      "id": "r18_tesla_04",
+      "role": "validation",
+      "seed": 1814,
+      "timing_profile": "confirmation_long",
+      "launch_throttle": 0.281,
+      "normal_brake": 0.173
+    }
+  ],
+  "sim_base_sha256": "f6bcf82d0859f7231235c234e7aae0fe8eb0182a3845dfe0423f37a784d8c080",
+  "controller_config_sha256": "c4acc1436dd366997a02ea5c885bcc8a4c9ed19b458a63468e8951e790007373",
+  "solver_replay": {
+    "prior_arx": "reports/personal_driving/20261114T140134.517405+0000_b08ff304",
+    "prior_sha256": "08021f7aab5926f0f4fcbd6b458003de8655af1b0cdd8759295264ef24a47763",
+    "run": "r17_tesla_08",
+    "origin_policy": "First and middle valid frame per observed five-state mode; use mapped route and existing cap; warm start from recorded last applied pedal. Separate model-specific offline diagnostics only.",
+    "control_period_seconds": 0.05
+  },
+  "acceptance": "Inherit original full R16/17 thresholds and all event/rollout checks. Every scored event must also complete. All five modes mandatory; no plan deletions. No new MPC before measured independent confirmation of this model and exact actor."
+}

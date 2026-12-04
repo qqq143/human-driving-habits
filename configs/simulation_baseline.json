@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "carla-default-baseline-v1",
+  "host": "127.0.0.1",
+  "port": 2000,
+  "expected_carla_version": "0.9.15",
+  "carla_root": "simulators/CARLA_0.9.15",
+  "map": null,
+  "vehicle": "vehicle.tesla.model3",
+  "seed": 42,
+  "repeats": 3,
+  "fixed_delta_seconds": 0.05,
+  "rpc_timeout_seconds": 20.0,
+  "no_rendering_mode": true,
+  "settle_seconds": 1.0,
+  "sensor_drain_seconds": 0.25,
+  "weather": {"cloudiness": 0.0, "precipitation": 0.0, "precipitation_deposits": 0.0, "wind_intensity": 0.0, "sun_azimuth_angle": 0.0, "sun_altitude_angle": 70.0, "fog_density": 0.0, "wetness": 0.0},
+  "route": {"spacing_m": 2.0, "straight_length_m": 65.0, "curve_min_length_m": 45.0, "curve_max_length_m": 100.0, "curve_min_heading_change_deg": 60.0, "curve_max_heading_change_deg": 110.0},
+  "controller": {
+    "component": "agents.navigation.controller.VehiclePIDController",
+    "longitudinal": {"K_P": 0.15, "K_I": 0.01, "K_D": 0.0},
+    "lateral": {"K_P": 1.95, "K_I": 0.05, "K_D": 0.2},
+    "max_throttle": 0.6, "max_brake": 0.5, "max_steering": 0.8,
+    "lookahead_base_m": 2.0, "lookahead_speed_seconds": 0.25,
+    "start_hold_seconds": 1.0, "acceleration_ramp_mps2": 1.2,
+    "stop_deceleration_mps2": 1.5, "stop_buffer_m": 0.35,
+    "stop_position_gain_per_second": 0.8
+  },
+  "scenarios": {
+    "straight": {"cruise_speed_mps": 8.0, "timeout_seconds": 35.0, "wall_timeout_seconds": 120.0, "minimum_completion": 0.98, "max_lateral_error_m": 1.0, "max_endpoint_error_m": 2.0, "max_collision_events": 0},
+    "stop": {"cruise_speed_mps": 6.0, "stop_station_m": 45.0, "timeout_seconds": 40.0, "wall_timeout_seconds": 120.0, "minimum_completion": 0.95, "max_lateral_error_m": 1.0, "max_stop_position_error_m": 2.0, "stopped_speed_mps": 0.15, "stop_hold_seconds": 1.0, "max_collision_events": 0},
+    "curve": {"cruise_speed_mps": 4.0, "timeout_seconds": 45.0, "wall_timeout_seconds": 150.0, "minimum_completion": 0.98, "max_lateral_error_m": 1.5, "max_endpoint_error_m": 2.0, "max_collision_events": 0}
+  }
+}

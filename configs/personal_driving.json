@@ -1,0 +1,16 @@
+{
+  "protocol": "personal-driving-v2",
+  "frozen_route": "docs/personal_driving_route_v1.md",
+  "frozen_route_sha256": "5f8725b6f3806bf6cf1d356de0765cdc8accc1df33b8051b186a86ad3677b1a7",
+  "source_run": "models/pooled/20261114T065814.279382Z_4c4d11fc",
+  "historical_control": "reports/control_development/20261113T115734.437254Z_0f6b4a6f43",
+  "vehicle_policy": "provenance_only",
+  "activation": "none",
+  "signal": {"window_seconds": 0.5, "minimum_span_seconds": 0.3, "gap_seconds": 0.5, "anchor_seconds": 1.0},
+  "habit": {"speed_knots_mps": [0, 5, 15, 25, 40, 90], "quantiles": [0.1, 0.5, 0.9], "min_trips": 2, "min_samples": 30, "min_abs_acceleration_mps2": 0.1, "max_abs_acceleration_mps2": 3.0, "max_fit_samples_per_trip": 200},
+  "identification": {"delays": [0, 1, 2, 3, 4], "train_cases": ["curve_stop", "low_speed_zone"], "validation_cases": ["curve_zone_overlap"], "minimum_speed_mps": 0.5, "max_fit_acceleration_mps2": 8.0, "max_condition": 10000.0, "max_validation_rmse_mps2": 0.6, "max_residual_input_correlation": 0.3, "max_rollout_rmse_mps": 0.5, "minimum_runs": 2, "dt": 0.05},
+  "mpc": {"dt": 0.05, "horizon": 24, "max_iterations": 60, "solver_tolerance": 0.000001, "constraint_tolerance": 0.0001, "max_solve_seconds": 0.1, "acceleration_mps2": 1.2, "deceleration_mps2": 1.5, "jerk_mps3": 1.5, "speed_weight": 4.0, "acceleration_weight": 0.2, "jerk_weight": 0.1, "pedal_weight": 0.05, "pedal_rate_per_second": 0.6, "max_throttle": 0.6, "max_brake": 0.5, "emergency_deceleration_mps2": 6.0, "stop_buffer_m": 0.3, "hold_enter_speed_mps": 0.05, "hold_exit_speed_mps": 0.15},
+  "forecast_gate": {"minimum_samples": 100, "maximum_regression_fraction": 0.05, "minimum_original_gain_fraction": 0.02},
+  "carla_gate": {"repeats": 3, "max_jerk_p95_mps3": 10.0, "max_jerk_peak_mps3": 50.0, "max_stop_error_m": 2.0, "max_lateral_error_m": 1.5, "collision_count": 0},
+  "unavailable": {"leader_identity": "unknown", "verified_road_context": "unknown", "personal_turn": "not_enabled", "irl_demonstration_choice_sets": "not_available"}
+}

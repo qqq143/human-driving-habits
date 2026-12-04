@@ -1,0 +1,17 @@
+{
+  "protocol": "causal-regime-residual-v1",
+  "source_run": "models/round8/20261110T175135.327959Z_9a2a03f5",
+  "allowed_roles": ["train", "validation"],
+  "architectures": ["residual", "regime_residual"],
+  "alphas": [100.0, 1000.0, 10000.0],
+  "minimum_regime_training_windows": 200,
+  "minimum_regime_training_trips": 2,
+  "minimum_relative_rmse_gain": 0.02,
+  "maximum_user_rmse_regression": 0.05,
+  "maximum_horizon_mae_regression": 0.05,
+  "maximum_stratum_rmse_regression": 0.10,
+  "minimum_stratum_validation_windows": 100,
+  "previous_stop_threshold_mps": 0.05,
+  "test_policy": "No previous test labels; development validation is already exposed",
+  "enabled_for_control": false
+}

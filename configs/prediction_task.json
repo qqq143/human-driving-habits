@@ -1,0 +1,23 @@
+{
+  "task_version": "speed-forecast-v1",
+  "data_protocol": "configs/round5_protocol.json",
+  "reference_study": "reports/round5/20261105T093452.525536Z_7bfad31d",
+  "history_seconds": 5.0,
+  "future_seconds": 3.0,
+  "sample_step_seconds": 0.1,
+  "anchor_stride_seconds": 1.0,
+  "timestamp_tolerance_seconds": 0.000001,
+  "input_fields": ["speed_mps", "accel_mps2"],
+  "feature_order": "51 speeds at offsets -5.0..0.0, followed by 50 backward accelerations at -4.9..0.0; oldest first",
+  "acceleration_definition": "Reuse native backward differences within the same valid segment; no aEgo, interpolation, smoothing or earlier-than-window derivative support",
+  "sampling": "Exact original 10 Hz timestamps on the trip-origin 1-second anchor grid; reject nonmatching windows without sorting or filling",
+  "missing_policy": "Reject any window with invalid inputs or targets; no fitted imputer",
+  "output_unit": "m/s",
+  "postprocess": {"minimum_mps": 0.0, "maximum_mps": 90.0, "applies_to": ["constant_speed", "constant_acceleration", "ridge"]},
+  "ridge": {"alphas": [0.1, 1.0, 10.0, 100.0, 1000.0], "solver": "numpy_svd", "standardize_ddof": 0, "constant_scale": 1.0, "fit_intercept": true, "selection": "minimum validation full-sequence RMSE; exact ties choose smaller alpha", "refit_on_validation": false},
+  "strata": {"rule": "Input-only last 1 second; stopped takes precedence; then signed endpoint speed change / actual duration", "lookback_seconds": 1.0, "stopped_max_mps": 0.5, "near_constant_abs_acceleration_mps2": 0.2},
+  "evaluation": {"horizons_seconds": [1.0, 2.0, 3.0], "minimum_relative_rmse_gain": 0.05, "maximum_horizon_mae_regression": 0.05, "expectation": "Ridge full-sequence RMSE at least 5% below the better simple baseline, and each horizon MAE no more than 5% above the better simple baseline", "independent_units": "complete trips; no window-level significance claims"},
+  "cases": {"fixed": "first, middle and last sample of every trip", "worst_per_model_trip": 2, "worst_score": "whole-sequence RMSE; ties break by sample_id"},
+  "holdout_conclusion": "exploratory_previously_exposed_holdout",
+  "seed": 42
+}

@@ -1,0 +1,2 @@
+# Main Python 3.11+ research optional dependency; base install stays unchanged.
+scipy==1.17.1

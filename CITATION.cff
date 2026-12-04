@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: 人类习惯学习与类人驾驶
+type: software
+authors:
+- family-names: wen
+version: 0.6.0
+url: https://github.com/qqq143/human-driving-habits
+repository-code: https://github.com/qqq143/human-driving-habits

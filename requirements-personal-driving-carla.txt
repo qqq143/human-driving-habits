@@ -1,0 +1,2 @@
+# Extra for existing isolated CPython 3.8 + CARLA 0.9.15 environment.
+scipy==1.10.1

@@ -89,7 +89,7 @@ Get-ChildItem outputs/usage_evaluation -Recurse -Filter report.md
 | 整趟划分 | CLI 打印的实验目录内的 `split_manifest.json` | A、B 各用 `trip_001` 和 `trip_002` 建模，`trip_003` 留出。C 只有 1 趟，在评估中排除。 |
 | 评估结果 | 同目录的 `report.md`、`report.json` 和 `frozen_profiles.json` | `evaluated`，2 趟留出。跟车时距中位数的绝对误差，A 的个人画像约 0.70 秒、统一画像接近 0 秒，B 的个人画像接近 0 秒、统一画像约 0.70 秒。 |
 
-打开 `report.md` 的「分用户、分行程结果」，检查这两条跟车时距结果，与 README 的对比图对应。查看 `split_manifest.json` 可以确认留出行程未参与画像建模。该结果用于确认程序能同时报告改善与退化。 [README 图表](../README.md#可复现样例与实验结果) · [评估协议](evaluation.md)
+打开 `report.md` 的「分用户、分行程结果」，检查这两条跟车时距结果，与 README 的对比图对应。查看 `split_manifest.json` 可以确认留出行程未参与画像建模。该结果用于确认程序能同时报告改善与退化。 [README 图表](../README.zh-CN.md#可复现样例与实验结果) · [评估协议](evaluation.md)
 
 如果要单独检查网页服务是否能启动，运行以下命令。脚本会启动一个临时本地 Streamlit 进程，检查完毕后停止该进程：
 
